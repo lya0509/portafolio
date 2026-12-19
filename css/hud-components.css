@@ -1,0 +1,1115 @@
+/* ==========================================================================
+   HUD COMPONENTS & MODULE STYLES (SPIDER_OS / TASM EDITION)
+   ========================================================================== */
+
+/* 1. HUD CARD WRAPPER WITH ANGLED TECH & WEB CORNERS */
+.hud-card {
+  background: rgba(6, 12, 22, 0.94);
+  border: 1px solid var(--hud-border);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: inset 0 0 15px rgba(0, 242, 254, 0.03);
+}
+
+.hud-card::before, .hud-card::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--hud-spidey-red);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.hud-card::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.hud-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+.hud-card:hover {
+  border-color: rgba(0, 242, 254, 0.6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 242, 254, 0.08), 0 0 15px rgba(255, 23, 68, 0.15);
+}
+
+.hud-card:hover::before, .hud-card:hover::after {
+  border-color: var(--hud-cyan);
+  box-shadow: 0 0 8px var(--hud-cyan);
+}
+
+.hud-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hud-cyan-dim);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.hud-card-title {
+  font-family: var(--font-hud-header);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--hud-cyan);
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hud-sys-tag {
+  font-family: var(--font-hud-mono);
+  font-size: 0.68rem;
+  color: var(--hud-spidey-red);
+  background: rgba(255, 23, 68, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 23, 68, 0.35);
+  letter-spacing: 0.5px;
+}
+
+/* 2. TACTICAL HUD BUTTONS (SPIDER-MAN WEB SHOOTER EDITION) */
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-hud-header);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.65rem 1.4rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  text-decoration: none;
+  outline: none;
+}
+
+.hud-btn-primary {
+  background: linear-gradient(135deg, var(--hud-spidey-red), #b71c1c);
+  color: #ffffff;
+  border: 1px solid var(--hud-spidey-red);
+  box-shadow: 0 0 16px var(--hud-spidey-red-glow);
+}
+
+.hud-btn-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #05080e;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.8), 0 0 35px var(--hud-spidey-red-glow);
+  transform: translateY(-2px);
+}
+
+.hud-btn-outline {
+  background: rgba(0, 242, 254, 0.05);
+  color: var(--hud-cyan);
+  border: 1px solid var(--hud-cyan-border);
+}
+
+.hud-btn-outline:hover {
+  background: var(--hud-cyan-dim);
+  border-color: var(--hud-cyan);
+  box-shadow: 0 0 14px var(--hud-cyan-glow);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   MODULE 1: CORE / DASHBOARD (HOME)
+   ========================================================================== */
+.core-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.hero-profile-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.profile-id-badge {
+  font-family: var(--font-hud-mono);
+  font-size: 0.75rem;
+  color: var(--hud-spidey-red);
+  letter-spacing: 2px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-id-badge::before {
+  content: "🕷";
+  font-size: 0.9rem;
+}
+
+.hero-name {
+  font-family: var(--font-hud-header);
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+  margin-bottom: 0.25rem;
+}
+
+.hero-title {
+  font-family: var(--font-hud-header);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hud-cyan);
+  letter-spacing: 1.5px;
+  margin-bottom: 1.25rem;
+}
+
+.hero-bio {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.hero-meta-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--font-hud-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--hud-spidey-red);
+}
+
+.hero-meta-list strong {
+  color: var(--text-main);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   SPIDEY TRACKER CONSOLE (Inspirado en spideytracker.net)
+   ========================================================================== */
+.spidey-tracker-container {
+  background: #060e1c;
+  border: 3px solid #0088cc;
+  border-radius: 12px;
+  position: relative;
+  padding: 1.25rem 1rem 1.4rem;
+  box-shadow: 0 0 25px rgba(0, 136, 204, 0.4), inset 0 0 15px rgba(0, 136, 204, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Tornillos / Acentos en esquinas del bisel */
+.spidey-tracker-container::before, .spidey-tracker-container::after {
+  content: "⚙";
+  position: absolute;
+  font-size: 0.8rem;
+  color: #00b4d8;
+  opacity: 0.7;
+}
+
+.spidey-tracker-container::before {
+  top: 8px;
+  left: 10px;
+}
+
+.spidey-tracker-container::after {
+  top: 8px;
+  right: 10px;
+}
+
+/* Insignia Superior PROYECTOS SPIDEY (Pixel-Perfect spideytracker.net) */
+.tracker-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.spidey-pixel-badge {
+  background: #061224;
+  border: 3px solid #1a78ad;
+  outline: 2px solid #040914;
+  border-radius: 4px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  box-shadow: 
+    0 0 0 1px #000000,
+    0 0 16px rgba(0, 180, 216, 0.4),
+    inset 0 0 0 2px #3ea6d6,
+    inset 0 0 8px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.spidey-pixel-badge:hover {
+  transform: scale(1.03);
+  box-shadow: 
+    0 0 0 1px #000000,
+    0 0 24px rgba(0, 180, 216, 0.7),
+    inset 0 0 0 2px #52bfe8;
+}
+
+.badge-dot-text {
+  font-family: 'Bitcount Prop Single', 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #a8e6f8;
+  letter-spacing: 2.5px;
+  text-shadow: 
+    0 0 6px rgba(168, 230, 248, 0.8),
+    1px 1px 0 #000000;
+  text-transform: uppercase;
+  padding: 0 6px;
+}
+
+/* Máscara Circular Central que Sobresale Arriba y Abajo */
+.badge-center-spidey {
+  width: 34px;
+  height: 34px;
+  background: #e63946;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  margin: -10px 8px;
+  position: relative;
+  z-index: 5;
+  box-shadow: 
+    0 0 0 2px #1a78ad,
+    0 0 10px rgba(230, 57, 70, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+/* Ojos Grandes Blancos de Spider-Man Pixel */
+.spidey-mask-eye {
+  width: 9px;
+  height: 14px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 50% 50% 45% 45%;
+  position: relative;
+}
+
+.spidey-mask-eye.left {
+  transform: rotate(-10deg);
+}
+
+.spidey-mask-eye.right {
+  transform: rotate(10deg);
+}
+
+.tracker-top-badge {
+  background: #040914;
+  border: 2px solid #00b4d8;
+  border-radius: 20px;
+  padding: 0.35rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-hud-header);
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 2px;
+  box-shadow: 0 0 12px rgba(0, 180, 216, 0.4);
+}
+
+.tracker-top-badge span.badge-spidey {
+  color: #00b4d8;
+}
+
+.tracker-top-badge span.badge-tracker {
+  color: #ff1744;
+}
+
+.tracker-spidey-icon {
+  width: 22px;
+  height: 22px;
+  background: #ff1744;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  border: 1px solid #ffffff;
+  box-shadow: 0 0 8px #ff1744;
+}
+
+/* Pantalla CRT del Canvas */
+.tracker-screen-frame {
+  width: 100%;
+  background: #040810;
+  border: 2px solid #005f73;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#spideyTrackerCanvas {
+  width: 100%;
+  display: block;
+}
+
+/* Cuadro de Telemetría Inferior */
+.tracker-intel-box {
+  margin-top: 0.85rem;
+  text-align: center;
+  width: 100%;
+}
+
+.tracker-welcome-text {
+  font-family: var(--font-hud-mono);
+  font-size: 0.76rem;
+  color: #e2f1f8;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.tracker-progress-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 0.75rem;
+}
+
+.t-dot {
+  width: 7px;
+  height: 7px;
+  background: #00b4d8;
+  border-radius: 1px;
+  animation: blipFade 1.2s infinite ease-in-out;
+}
+
+.t-dot:nth-child(2) { animation-delay: 0.2s; }
+.t-dot:nth-child(3) { animation-delay: 0.4s; }
+.t-dot:nth-child(4) { animation-delay: 0.6s; }
+.t-dot:nth-child(5) { animation-delay: 0.8s; }
+.t-dot:nth-child(6) { animation-delay: 1.0s; }
+
+/* Botones de Control Estilo Spidey Tracker */
+.tracker-buttons-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.spidey-pixel-btn {
+  background: #071220;
+  border: 1.5px solid #00b4d8;
+  color: #00b4d8;
+  font-family: var(--font-hud-header);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.4rem 0.85rem;
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 8px rgba(0, 180, 216, 0.25);
+}
+
+.spidey-pixel-btn:hover {
+  background: #00b4d8;
+  color: #05080e;
+  box-shadow: 0 0 14px rgba(0, 180, 216, 0.7);
+  transform: translateY(-1px);
+}
+
+.spidey-pixel-btn.btn-red {
+  border-color: #ff1744;
+  color: #ff1744;
+  box-shadow: 0 0 8px rgba(255, 23, 68, 0.25);
+}
+
+.spidey-pixel-btn.btn-red:hover {
+  background: #ff1744;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 23, 68, 0.7);
+}
+
+/* Telemetry Matrix Side Column */
+.telemetry-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.telemetry-box {
+  background: rgba(6, 12, 20, 0.85);
+  border: 1px solid var(--hud-cyan-border);
+  padding: 1rem;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.telemetry-box:hover {
+  transform: translateX(4px);
+  border-color: var(--hud-spidey-red);
+  box-shadow: 0 0 15px rgba(255, 23, 68, 0.15);
+}
+
+.t-box-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-hud-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 0.25rem;
+}
+
+.t-box-val {
+  font-family: var(--font-hud-header);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.t-box-val span {
+  font-size: 0.75rem;
+  color: var(--hud-cyan);
+  font-weight: 400;
+}
+
+.t-box-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Mini HUD Bar */
+.hud-mini-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 242, 254, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+  margin-top: 0.6rem;
+  position: relative;
+}
+
+.hud-mini-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--hud-blue-neon), var(--hud-cyan));
+  box-shadow: 0 0 8px var(--hud-cyan-glow);
+  transition: width 1s ease-in-out;
+}
+
+/* ==========================================================================
+   MODULE 2: PROJECTS / ARCHITECTURE
+   ========================================================================== */
+.projects-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.projects-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-chip {
+  background: rgba(8, 16, 26, 0.8);
+  border: 1px solid var(--hud-cyan-border);
+  color: var(--text-muted);
+  font-family: var(--font-hud-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.85rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.filter-chip:hover {
+  color: #ffffff;
+  border-color: var(--hud-spidey-red);
+  background: rgba(255, 23, 68, 0.15);
+}
+
+.filter-chip.active {
+  background: var(--hud-spidey-red);
+  color: #ffffff;
+  border-color: var(--hud-spidey-red);
+  font-weight: 700;
+  box-shadow: 0 0 12px var(--hud-spidey-red-glow);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.project-category-tag {
+  font-family: var(--font-hud-mono);
+  font-size: 0.65rem;
+  color: var(--hud-blue-neon);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.project-status-pill {
+  font-family: var(--font-hud-mono);
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid var(--hud-cyan-border);
+  color: var(--hud-cyan);
+  background: rgba(0, 242, 254, 0.08);
+}
+
+.project-status-pill.orange {
+  border-color: rgba(255, 159, 67, 0.4);
+  color: var(--hud-amber);
+  background: rgba(255, 159, 67, 0.08);
+}
+
+.project-title {
+  font-family: var(--font-hud-header);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.project-card:hover .project-title {
+  color: var(--hud-cyan);
+}
+
+.project-subtitle {
+  font-size: 0.85rem;
+  color: var(--hud-cyan);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.project-summary {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.project-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.tech-pill {
+  background: rgba(0, 242, 254, 0.06);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  color: #b0d8e8;
+  font-family: var(--font-hud-mono);
+  font-size: 0.68rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+.project-footer {
+  border-top: 1px solid var(--hud-cyan-dim);
+  padding-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-path {
+  font-family: var(--font-hud-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+.inspect-link {
+  font-family: var(--font-hud-header);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--hud-spidey-red);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   MODULE 3: ARSENAL (SKILLS & TECH MATRIX)
+   ========================================================================== */
+.arsenal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.arsenal-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.power-meter-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.power-meter-bar {
+  flex: 1;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--hud-cyan-border);
+  display: flex;
+  gap: 3px;
+  padding: 2px;
+}
+
+.power-segment {
+  flex: 1;
+  background: rgba(0, 242, 254, 0.15);
+  transition: background 0.3s ease;
+}
+
+.power-segment.active {
+  background: var(--hud-cyan);
+  box-shadow: 0 0 6px var(--hud-cyan-glow);
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.skill-row {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 242, 254, 0.15);
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.skill-row:hover {
+  border-color: var(--hud-spidey-red);
+  background: rgba(255, 23, 68, 0.05);
+}
+
+.skill-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.skill-name {
+  font-family: var(--font-hud-header);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skill-pct {
+  font-family: var(--font-hud-mono);
+  font-size: 0.75rem;
+  color: var(--hud-cyan);
+  font-weight: 600;
+}
+
+.skill-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MODULE 4: DIAGNOSTICS & TELEMETRY
+   ========================================================================== */
+.diagnostics-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+}
+
+.quote-hud-banner {
+  grid-column: 1 / -1;
+  background: linear-gradient(90deg, rgba(255, 23, 68, 0.1), rgba(14, 24, 38, 0.7));
+  border-left: 4px solid var(--hud-spidey-red);
+  padding: 1.5rem 2rem;
+  position: relative;
+}
+
+.quote-hud-banner blockquote {
+  font-family: var(--font-hud-header);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.quote-author {
+  font-family: var(--font-hud-mono);
+  font-size: 0.85rem;
+  color: var(--hud-spidey-red);
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.timeline-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--hud-cyan-border);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.65rem;
+  top: 0.25rem;
+  width: 10px;
+  height: 10px;
+  background: var(--bg-deep);
+  border: 2px solid var(--hud-spidey-red);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--hud-spidey-red);
+}
+
+.timeline-date {
+  font-family: var(--font-hud-mono);
+  font-size: 0.72rem;
+  color: var(--hud-blue-neon);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-title {
+  font-family: var(--font-hud-header);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-body {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   MODULE 5: SECURE CHANNEL // COMMS
+   ========================================================================== */
+.comms-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+}
+
+.terminal-card {
+  background: rgba(6, 12, 20, 0.95);
+  border: 1px solid var(--hud-cyan-border);
+  position: relative;
+  padding: 1.75rem;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hud-cyan-dim);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-hud-mono);
+  font-size: 0.75rem;
+  color: var(--hud-cyan);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hud-cyan-dim);
+  border: 1px solid var(--hud-cyan-border);
+}
+
+.terminal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.terminal-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.terminal-label {
+  font-family: var(--font-hud-mono);
+  font-size: 0.75rem;
+  color: var(--hud-cyan);
+  letter-spacing: 1px;
+}
+
+.terminal-input, .terminal-textarea {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--hud-cyan-border);
+  color: #ffffff;
+  font-family: var(--font-hud-mono);
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.terminal-input:focus, .terminal-textarea:focus {
+  border-color: var(--hud-spidey-red);
+  box-shadow: 0 0 12px var(--hud-spidey-red-glow), inset 0 0 8px rgba(255, 23, 68, 0.1);
+  background: rgba(255, 23, 68, 0.03);
+}
+
+.terminal-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.transmission-status {
+  font-family: var(--font-hud-mono);
+  font-size: 0.78rem;
+  color: var(--hud-cyan);
+  min-height: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comms-channels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.comm-channel-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(8, 16, 26, 0.85);
+  border: 1px solid var(--hud-cyan-border);
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.comm-channel-link:hover {
+  background: rgba(255, 23, 68, 0.08);
+  border-color: var(--hud-spidey-red);
+  transform: translateX(6px);
+  box-shadow: 0 0 18px var(--hud-spidey-red-glow);
+}
+
+.channel-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(0, 242, 254, 0.1);
+  border: 1px solid var(--hud-cyan-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--hud-cyan);
+  border-radius: 3px;
+}
+
+.channel-info h4 {
+  font-family: var(--font-hud-header);
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 0.2rem;
+  letter-spacing: 1px;
+}
+
+.channel-info p {
+  font-family: var(--font-hud-mono);
+  font-size: 0.75rem;
+  color: var(--hud-cyan);
+}
+
+/* ==========================================================================
+   MODAL INSPECTOR DIALOG
+   ========================================================================== */
+.hud-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(3, 6, 10, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  padding: 1.5rem;
+}
+
+.hud-modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hud-modal-dialog {
+  background: var(--bg-surface-elevated);
+  border: 1.5px solid var(--hud-spidey-red);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 0 40px var(--hud-spidey-red-glow);
+  transform: scale(0.94);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 2rem;
+}
+
+.hud-modal-overlay.open .hud-modal-dialog {
+  transform: scale(1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: transparent;
+  border: 1px solid var(--hud-spidey-red);
+  color: var(--hud-spidey-red);
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hud-header);
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background: var(--hud-spidey-red);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--hud-spidey-red-glow);
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 1080px) {
+  .core-layout {
+    grid-template-columns: 1fr;
+  }
+  .arsenal-grid {
+    grid-template-columns: 1fr;
+  }
+  .diagnostics-layout {
+    grid-template-columns: 1fr;
+  }
+  .comms-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-name {
+    font-size: 1.8rem;
+  }
+  .hud-modal-dialog {
+    padding: 1.25rem;
+  }
+}

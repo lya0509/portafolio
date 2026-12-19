@@ -1,0 +1,425 @@
+/* ==========================================================================
+   SPIDER_OS // THE AMAZING SPIDER-MAN HUD DESIGN SYSTEM
+   Customized for Juan Laya - Systems Engineer & Full-Stack Developer
+   Inspired by The Amazing Spider-Man (Oscorp Bio-Cable & Neural Web UI)
+   ========================================================================== */
+
+:root {
+  /* HUD & Spidey Colors */
+  --hud-cyan: #00f2fe;
+  --hud-cyan-glow: rgba(0, 242, 254, 0.45);
+  --hud-cyan-dim: rgba(0, 242, 254, 0.12);
+  --hud-cyan-border: rgba(0, 242, 254, 0.3);
+
+  --hud-spidey-red: #ff1744;
+  --hud-spidey-red-glow: rgba(255, 23, 68, 0.5);
+  --hud-spidey-crimson: #d50000;
+  
+  --hud-blue-neon: #4facfe;
+  --hud-amber: #ff9f43;
+  --hud-amber-glow: rgba(255, 159, 67, 0.4);
+  --hud-green: #10ac84;
+
+  /* Surfaces & Backgrounds (Oscorp Deep Navy & Carbon) */
+  --bg-deep: #05080e;
+  --bg-surface: #09101a;
+  --bg-surface-elevated: #0e1826;
+  --bg-card: rgba(8, 16, 26, 0.88);
+  --bg-card-hover: rgba(12, 24, 38, 0.95);
+
+  /* Typography */
+  --font-hud-header: 'Orbitron', -apple-system, sans-serif;
+  --font-hud-body: 'Rajdhani', -apple-system, sans-serif;
+  --font-hud-mono: 'JetBrains Mono', 'Share Tech Mono', monospace;
+
+  /* Text Colors */
+  --text-main: #e2f1f8;
+  --text-muted: #85a4c0;
+  --text-cyan: #00f2fe;
+  --text-red: #ff1744;
+  --text-dim: #436380;
+
+  /* Layout */
+  --header-height: 64px;
+  --footer-height: 48px;
+  --max-content-width: 1440px;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-hud-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  letter-spacing: 0.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fullscreen Interactive Spider Web Canvas */
+#spiderBgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Futuristic Scanline & HUD Grid Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(rgba(0, 242, 254, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12),
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.5;
+}
+
+/* Custom HUD Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hud-cyan-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hud-spidey-red);
+  box-shadow: 0 0 10px var(--hud-spidey-red-glow);
+}
+
+/* Top App Layout Container */
+#app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   TOPBAR / HUD HEADER
+   ========================================================================== */
+.hud-header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: #060c14;
+  border-bottom: 1px solid var(--hud-cyan-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 100;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-hud-header);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.brand-logo:hover {
+  transform: scale(1.03);
+}
+
+.brand-emblem {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--hud-spidey-red);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 10px var(--hud-spidey-red-glow);
+  background: rgba(255, 23, 68, 0.1);
+  font-size: 1.1rem;
+}
+
+.brand-logo-text span {
+  color: var(--hud-spidey-red);
+  text-shadow: 0 0 10px var(--hud-spidey-red-glow);
+}
+
+.brand-badge {
+  font-family: var(--font-hud-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  border-left: 1px solid var(--hud-cyan-border);
+  padding-left: 0.8rem;
+  letter-spacing: 1px;
+}
+
+/* Nav Menu Tabs */
+.hud-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-hud-header);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.nav-tab:hover {
+  color: var(--hud-cyan);
+  border-color: var(--hud-cyan-border);
+  background: var(--hud-cyan-dim);
+  box-shadow: 0 0 12px var(--hud-cyan-glow);
+}
+
+.nav-tab.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(255, 23, 68, 0.85), rgba(213, 0, 0, 0.95));
+  border-color: var(--hud-spidey-red);
+  font-weight: 700;
+  box-shadow: 0 0 18px var(--hud-spidey-red-glow);
+}
+
+/* Header Telemetry Controls */
+.header-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-hud-mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.telemetry-label {
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-size: 0.65rem;
+}
+
+.telemetry-val {
+  color: var(--hud-cyan);
+  font-weight: 600;
+}
+
+.lang-btn {
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid var(--hud-cyan-border);
+  color: var(--hud-cyan);
+  height: 36px;
+  padding: 0 0.65rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-hud-header);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.lang-btn:hover {
+  background: var(--hud-cyan-dim);
+  border-color: var(--hud-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--hud-cyan-glow);
+}
+
+.audio-btn, .fullscreen-btn {
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid var(--hud-cyan-border);
+  color: var(--hud-cyan);
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.audio-btn:hover, .fullscreen-btn:hover {
+  background: var(--hud-spidey-red);
+  border-color: var(--hud-spidey-red);
+  color: #ffffff;
+  box-shadow: 0 0 14px var(--hud-spidey-red-glow);
+}
+
+.audio-btn.muted {
+  border-color: var(--text-dim);
+  color: var(--text-dim);
+  background: transparent;
+}
+
+/* ==========================================================================
+   MAIN VIEWPORT & MODULES
+   ========================================================================== */
+.main-viewport {
+  flex: 1;
+  max-width: var(--max-content-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  position: relative;
+  z-index: 5;
+}
+
+.hud-module {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hud-module.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   FOOTER / HUD STATUS BAR
+   ========================================================================== */
+.hud-footer {
+  width: 100%;
+  height: var(--footer-height);
+  background: rgba(5, 9, 15, 0.96);
+  border-top: 1px solid var(--hud-cyan-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  font-family: var(--font-hud-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  z-index: 100;
+}
+
+.footer-protocols {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-protocols span {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-protocols span:hover {
+  color: var(--hud-spidey-red);
+}
+
+.footer-sys-id {
+  color: var(--hud-spidey-red);
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 960px) {
+  .hud-header {
+    padding: 0 1rem;
+    height: auto;
+    flex-wrap: wrap;
+    padding-bottom: 0.5rem;
+  }
+  .brand-badge, .telemetry-item {
+    display: none;
+  }
+  .hud-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+  }
+  .nav-tab {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .main-viewport {
+    padding: 1rem 0.75rem 3rem;
+  }
+  .hud-footer {
+    padding: 0 1rem;
+    font-size: 0.65rem;
+  }
+  .footer-protocols {
+    display: none;
+  }
+}
