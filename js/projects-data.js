@@ -1,5 +1,6 @@
 /**
- * Base de datos técnica de proyectos para el portafolio de Juan Laya (STARK_OS)
+ * Base de datos técnica de proyectos para el portafolio de Juan Laya (SPIDEY_OS)
+ * Sin rutas locales ni métricas ficticias. Incluye casos de estudio estructurados.
  */
 const PROJECTS_DATA = [
   {
@@ -7,25 +8,46 @@ const PROJECTS_DATA = [
     title: "Condominio Parcela 28",
     subtitle: "Sistema de Gestión Residencial & Financiera",
     category: "web",
-    categoryLabel: "WEB & ENTERPRISE",
+    categoryLabel: "WEB & FULL-STACK",
     status: "DEPLOYED",
     statusColor: "cyan",
-    completion: "98%",
+    environment: "Producción",
+    repoStatus: "private",
     techStack: ["React 18", "Vite", "TypeScript", "Supabase", "jsPDF", "XLSX"],
     summary: "Plataforma web para administración de condominios con cálculo automático de alícuotas, emisión de recibos PDF, balances financieros y control de residentes.",
     highlights: [
-      "Generación de reportes y recibos en PDF con jsPDF y AutoTable.",
-      "Importación/exportación masiva de datos en formato Excel (XLSX).",
-      "Base de datos PostgreSQL reactiva en la nube mediante Supabase.",
-      "Panel de control con métricas financieras y seguimiento de solvencia."
+      "Generación automática de recibos y balances en PDF con jsPDF y AutoTable.",
+      "Importación y exportación masiva de registros en Excel (XLSX).",
+      "Persistencia en la nube con PostgreSQL y políticas RLS en Supabase.",
+      "Panel de control con seguimiento de solvencia y estado de cuenta por unidad."
     ],
     architecture: {
-      frontend: "React + Vite + TypeScript (SPA)",
-      backend: "Supabase BaaS / PostgreSQL Database / RLS Policies",
-      modules: ["Gestión Propietarios", "Cálculo Alícuotas", "Generador PDF", "Módulo Balances"]
+      frontend: "React 18 + Vite + TypeScript (SPA)",
+      backend: "Supabase BaaS / PostgreSQL / Políticas RLS",
+      modules: ["Gestión Propietarios", "Cálculo Alícuotas", "Generador PDF", "Balances"]
     },
-    localPath: "C:\\Condominio",
-    github: "https://github.com/lya0509"
+    caseStudy: {
+      problem: "La junta de condominio gestionaba cuotas, recibos y morosidad en hojas de cálculo manuales, generando errores de redondeo, retrasos en cierres mensuales y poca trazabilidad ante los propietarios.",
+      architectureDiagram: {
+        frontend: "React 18 + Vite + TS",
+        frontendSub: "SPA + jsPDF / XLSX",
+        api: "Supabase Client / Auth",
+        apiSub: "RLS por rol y unidad",
+        db: "PostgreSQL (Cloud)",
+        dbSub: "Alícuotas, recibos y pagos"
+      },
+      decisions: [
+        "Se eligió Supabase + PostgreSQL con Row Level Security (RLS) para separar permisos de administración y consulta sin mantener un servidor propio.",
+        "La emisión de PDF se ejecutó en cliente con jsPDF + AutoTable para entregar recibos instantáneos sin sobrecargar el backend.",
+        "El soporte XLSX permitió migrar históricos existentes sin reingreso manual."
+      ],
+      impact: [
+        "Centralización del control financiero y de solvencia en una única fuente de verdad.",
+        "Generación estandarizada de recibos descargables y reportes listos para asamblea.",
+        "Reducción de errores manuales en el prorrateo de gastos por alícuota."
+      ]
+    },
+    github: ""
   },
   {
     id: "domino-score",
@@ -35,7 +57,8 @@ const PROJECTS_DATA = [
     categoryLabel: "MOBILE ECOSYSTEM",
     status: "ACTIVE",
     statusColor: "cyan",
-    completion: "95%",
+    environment: "Open Source",
+    repoStatus: "public",
     techStack: ["React Native", "Expo 54", "React 19", "TypeScript", "Supabase", "Audio/Haptics"],
     summary: "Aplicación móvil para seguimiento de partidas de dominó, puntuación en tiempo real, efectos hápticos, captura de resultados y tabla de posiciones global.",
     highlights: [
@@ -49,7 +72,6 @@ const PROJECTS_DATA = [
       backend: "Supabase Cloud Database & Storage",
       modules: ["Live Scoreboard", "Audio FX Engine", "Rankings Matrix", "Social Share"]
     },
-    localPath: "C:\\Domino",
     github: "https://github.com/lya0509"
   },
   {
@@ -57,25 +79,46 @@ const PROJECTS_DATA = [
     title: "YV - Control de Horas & SAP Connector",
     subtitle: "Sistema Corporativo con Docker & Conexión SAP",
     category: "web",
-    categoryLabel: "WEB & ENTERPRISE",
+    categoryLabel: "WEB & FULL-STACK",
     status: "STABLE",
     statusColor: "cyan",
-    completion: "92%",
+    environment: "Cliente privado",
+    repoStatus: "private",
     techStack: ["Docker", "Python (FastAPI)", "SAP Mock API", "React", "TypeScript", "Vite"],
     summary: "Sistema empresarial para control y reportería de horas laborales con arquitectura contenedorizada en Docker y simulación de conectores SAP.",
     highlights: [
-      "Entorno totalmente dockerizado con docker-compose para backend y frontend.",
-      "Módulo de integración y simulación de protocolos SAP (SAP Mock).",
-      "API REST de alto rendimiento construida con Python FastAPI.",
-      "Frontend moderno con React, TypeScript y navegación protegida."
+      "Entorno contenedorizado con Docker Compose para backend y frontend.",
+      "Módulo de integración y simulación de protocolos SAP (SAP Mock Gateway).",
+      "API REST construida con Python FastAPI y validación estricta de payloads.",
+      "Frontend en React + TypeScript con vistas y rutas protegidas."
     ],
     architecture: {
-      frontend: "React + Vite + TypeScript + Lucide Icons",
+      frontend: "React + Vite + TypeScript",
       backend: "Python FastAPI + Uvicorn + SAP Mock Gateway",
-      infrastructure: "Docker Compose / Containerized Microservices"
+      infrastructure: "Docker Compose / Microservicios en contenedores"
     },
-    localPath: "C:\\YV",
-    github: "https://github.com/lya0509"
+    caseStudy: {
+      problem: "El registro de horas por proyecto requería validar cargas contra estructuras tipo SAP sin exponer ni depender del ERP productivo durante pruebas y desarrollo.",
+      architectureDiagram: {
+        frontend: "React + Vite + TS",
+        frontendSub: "Control de horas y reportes",
+        api: "FastAPI + Uvicorn",
+        apiSub: "SAP Mock Gateway REST",
+        db: "Docker Compose",
+        dbSub: "Servicios aislados y red interna"
+      },
+      decisions: [
+        "Se desacopló la integración ERP detrás de un gateway SAP Mock para desarrollar y probar contratos sin bloquear al equipo por credenciales corporativas.",
+        "Se contenedorizó toda la pila con Docker Compose para garantizar reproducibilidad entre desarrollo, staging y despliegue.",
+        "FastAPI aportó documentación OpenAPI automática y validación tipada desde el primer día."
+      ],
+      impact: [
+        "Entorno reproducible de un solo comando para frontend, API y conector SAP simulado.",
+        "Contratos REST estables listos para conectar al endpoint SAP definitivo.",
+        "Trazabilidad clara de imputación de horas antes de enviarlas al ERP."
+      ]
+    },
+    github: ""
   },
   {
     id: "plan-progresivo-scout",
@@ -85,7 +128,8 @@ const PROJECTS_DATA = [
     categoryLabel: "MOBILE ECOSYSTEM",
     status: "ACTIVE",
     statusColor: "cyan",
-    completion: "94%",
+    environment: "Producción",
+    repoStatus: "private",
     techStack: ["React Native (Expo 56)", "TypeScript", "Supabase", "Calendars", "Data JSON/Excel"],
     summary: "App móvil para el registro de objetivos, insignias, competencias scout y calendario de campamentos con procesamiento masivo de datos curriculares.",
     highlights: [
@@ -96,11 +140,31 @@ const PROJECTS_DATA = [
     ],
     architecture: {
       frontend: "React Native + Expo 56 + Reanimated 4",
-      backend: "Supabase DB + JSON Data Pipeline",
+      backend: "Supabase DB + Pipeline de normalización JSON",
       modules: ["Matriz Progresión", "Calendario Campamentos", "Expediente Scout"]
     },
-    localPath: "C:\\plan progresivo",
-    github: "https://github.com/lya0509"
+    caseStudy: {
+      problem: "El seguimiento de progresión técnica y especialidades dependía de matrices extensas en Excel difíciles de consultar en campo desde teléfonos móviles.",
+      architectureDiagram: {
+        frontend: "React Native + Expo 56",
+        frontendSub: "Drawer/Stack + Calendario",
+        api: "Supabase SDK / Pipeline",
+        apiSub: "Normalización JSON/Excel",
+        db: "Supabase PostgreSQL",
+        dbSub: "+55,000 registros curriculares"
+      },
+      decisions: [
+        "Se pre-procesaron las hojas curriculares en estructuras JSON indexables para mantener búsqueda y filtrado fluidos en dispositivos móviles.",
+        "Se usó React Native con Expo y Reanimated para ofrecer navegación nativa ágil sin duplicar código entre iOS y Android.",
+        "Supabase permitió sincronizar avances entre múltiples dirigentes en tiempo real."
+      ],
+      impact: [
+        "Consulta móvil inmediata de más de 55,000 celdas/registros curriculares.",
+        "Seguimiento unificado de insignias, objetivos y fechas de campamento.",
+        "Eliminación de versiones desactualizadas de Excel circulando por mensajería."
+      ]
+    },
+    github: ""
   },
   {
     id: "app-qr-scout",
@@ -110,11 +174,12 @@ const PROJECTS_DATA = [
     categoryLabel: "MOBILE ECOSYSTEM",
     status: "OPERATIONAL",
     statusColor: "cyan",
-    completion: "100%",
+    environment: "Producción",
+    repoStatus: "private",
     techStack: ["Flutter", "Dart", "QR Scanner Core", "Android Studio", "iOS Deployment"],
-    summary: "Aplicación móvil multiplataforma para control de acceso en eventos masivos y conciertos mediante escaneo de códigos QR y validación instantánea.",
+    summary: "Aplicación móvil multiplataforma para control de acceso en eventos masivos mediante escaneo de códigos QR y validación instantánea.",
     highlights: [
-      "Escaneo ultrarrápido de códigos QR con respuesta en milisegundos.",
+      "Escaneo rápido de códigos QR con respuesta en milisegundos.",
       "Despliegue nativo multiplataforma en iOS y Android.",
       "Validación de credenciales y prevención de entradas duplicadas.",
       "Modo offline con sincronización diferida para eventos de campo."
@@ -124,8 +189,7 @@ const PROJECTS_DATA = [
       backend: "SQLite Local Cache + REST Sync Gateway",
       modules: ["QR Code Engine", "Credential Validator", "Access Analytics"]
     },
-    localPath: "C:\\app qr scout",
-    github: "https://github.com/lya0509"
+    github: ""
   },
   {
     id: "app-maria-contable",
@@ -135,32 +199,33 @@ const PROJECTS_DATA = [
     categoryLabel: "BACKEND & DATA",
     status: "DEPLOYED",
     statusColor: "cyan",
-    completion: "96%",
+    environment: "Cliente privado",
+    repoStatus: "private",
     techStack: ["Python", "PyInstaller", "MySQL", "SQLite", "Client-Server Architecture"],
     summary: "Aplicación de escritorio para la administración contable, facturación, cuentas por cobrar y emisión de balances con arquitectura cliente-servidor.",
     highlights: [
-      "Configuración dual para bases de datos locales o servidores remotos.",
+      "Configuración dual para bases de datos locales (SQLite) o servidor MySQL remoto.",
       "Generación de reportes de auditoría y estados de cuenta detallados.",
-      "Compilación a binario ejecutable (.exe) autónomo con PyInstaller.",
+      "Empaquetado en ejecutable autónomo con PyInstaller.",
       "Módulos para cuentas por pagar, clientes, catálogo y caja chica."
     ],
     architecture: {
       frontend: "Python UI / Custom Widgets",
-      backend: "Python Core Engine + MySQL / SQLite Database",
-      modules: ["Facturación", "Libro Mayor", "Gestión de Proveedores", "Configurador de Servidor"]
+      backend: "Python Core Engine + MySQL / SQLite",
+      modules: ["Facturación", "Libro Mayor", "Proveedores", "Configurador Servidor"]
     },
-    localPath: "C:\\APPMARIACONTABLE",
-    github: "https://github.com/lya0509"
+    github: ""
   },
   {
     id: "event-platform",
     title: "eVENt Platform",
     subtitle: "Gestor Integral de Eventos & Puntuaciones",
     category: "web",
-    categoryLabel: "WEB & ENTERPRISE",
+    categoryLabel: "WEB & FULL-STACK",
     status: "DEVELOPMENT",
     statusColor: "orange",
-    completion: "88%",
+    environment: "Proyecto académico",
+    repoStatus: "public",
     techStack: ["Python (FastAPI)", "SQLAlchemy", "React", "TypeScript", "PostgreSQL"],
     summary: "Ecosistema Full-Stack compuesto por API REST en FastAPI y frontend en React para la organización de eventos, registro de atletas y asignación de puntuaciones.",
     highlights: [
@@ -174,7 +239,6 @@ const PROJECTS_DATA = [
       backend: "Python FastAPI + SQLAlchemy + PostgreSQL",
       modules: ["Event Scheduler", "Scoring Engine", "Participant Gateway"]
     },
-    localPath: "C:\\eVENt",
     github: "https://github.com/lya0509"
   },
   {
@@ -185,22 +249,43 @@ const PROJECTS_DATA = [
     categoryLabel: "MOBILE ECOSYSTEM",
     status: "OPERATIONAL",
     statusColor: "cyan",
-    completion: "92%",
-    techStack: ["Flutter", "Python Backend", "Firebase Cloud", "Mass Data Importer"],
+    environment: "Producción",
+    repoStatus: "private",
+    techStack: ["Flutter", "Python", "Firebase Cloud", "Mass Data Importer"],
     summary: "Plataforma de cronometraje para carreras atléticas con app móvil Flutter y scripts de carga masiva de datos en Python integrados a Firebase.",
     highlights: [
       "Script en Python para importación masiva de participantes y dorsales.",
-      "App móvil para toma de tiempos en metas y puntos de control intermedios.",
+      "App móvil para toma de tiempos en meta y puntos de control intermedios.",
       "Sincronización en tiempo real mediante Google Firebase.",
       "Cálculo automático de posiciones por categoría y ritmo por kilómetro."
     ],
     architecture: {
       frontend: "Flutter Mobile App (iOS / Android)",
-      backend: "Firebase Cloud Firestore + Python Automation Scripts",
+      backend: "Firebase Cloud Firestore + Scripts Python",
       modules: ["Mass Importer", "Stopwatch Engine", "Leaderboard Display"]
     },
-    localPath: "C:\\RUNNER_2026_SCOUT",
-    github: "https://github.com/lya0509"
+    caseStudy: {
+      problem: "Cronometrar una carrera con múltiples categorías y puntos de control usando planillas en papel provocaba colisiones de dorsales, retrasos en premiación y errores al calcular ritmos.",
+      architectureDiagram: {
+        frontend: "Flutter (iOS / Android)",
+        frontendSub: "Captura de tiempos y dorsales",
+        api: "Python Mass Importer",
+        apiSub: "Validación y carga masiva",
+        db: "Firebase Firestore",
+        dbSub: "Clasificación en tiempo real"
+      },
+      decisions: [
+        "Se separó la carga masiva de inscritos en scripts Python previos al evento para depurar duplicados y categorías antes del día de carrera.",
+        "Se eligió Firestore para sincronizar múltiples jueces en puntos de control con propagación instantánea de resultados.",
+        "La interfaz Flutter priorizó botones grandes y flujo de pocos toques para operar bajo presión en meta."
+      ],
+      impact: [
+        "Registro ágil de tiempos y dorsales en puntos intermedios y línea de meta.",
+        "Cálculo automatizado de posiciones por categoría y ritmo por kilómetro.",
+        "Publicación más rápida y confiable de la tabla de clasificación."
+      ]
+    },
+    github: ""
   },
   {
     id: "venezuela-bot-platform",
@@ -210,21 +295,21 @@ const PROJECTS_DATA = [
     categoryLabel: "BACKEND & DATA",
     status: "ACTIVE",
     statusColor: "cyan",
-    completion: "90%",
-    techStack: ["Python", "Telegram Bot API", "Supabase PostgreSQL", "React Frontend"],
-    summary: "Bot inteligente en Telegram acoplado a base de datos Supabase y frontend administrativo para automatización de consultas y servicios digitales.",
+    environment: "Open Source",
+    repoStatus: "public",
+    techStack: ["Python", "Telegram Bot API", "Supabase PostgreSQL", "React"],
+    summary: "Bot en Telegram acoplado a base de datos Supabase y frontend administrativo para automatización de consultas y servicios digitales.",
     highlights: [
       "Procesamiento asíncrono de comandos de usuarios mediante bot de Telegram.",
-      "Esquema relacional en PostgreSQL estructurado en Supabase (`supabase_schema.sql`).",
-      "API de pruebas y sincronización de datos en tiempo real.",
+      "Esquema relacional en PostgreSQL estructurado en Supabase.",
+      "Sincronización de datos en tiempo real.",
       "Panel de control para supervisión de tráfico y métricas del bot."
     ],
     architecture: {
       bot: "Python Telegram Bot Core (AsyncIO)",
-      database: "Supabase PostgreSQL Cloud DB",
+      backend: "Supabase PostgreSQL Cloud DB",
       frontend: "React Management Console"
     },
-    localPath: "C:\\VENEZUELA",
     github: "https://github.com/lya0509"
   },
   {
@@ -235,21 +320,21 @@ const PROJECTS_DATA = [
     categoryLabel: "MOBILE ECOSYSTEM",
     status: "RESEARCH",
     statusColor: "orange",
-    completion: "85%",
-    techStack: ["Android (Kotlin)", "Flutter", "Go SDK Audio Engine", "FLAC Streaming"],
+    environment: "Proyecto académico",
+    repoStatus: "public",
+    techStack: ["Android (Kotlin)", "Flutter", "Go SDK Audio Engine", "FLAC"],
     summary: "Investigación y desarrollo de reproductores de música de alta fidelidad con soporte de codecs de audio sin pérdida (FLAC) y motores nativos.",
     highlights: [
       "Exploración de codecs de audio de alta resolución con integración de Go SDK.",
-      "Diseño de interfaz fluida para navegación por álbumes, artistas y listas.",
-      "Gestión de reproducción en segundo plano y notificaciones multimedia nativas.",
+      "Interfaz fluida para navegación por álbumes, artistas y listas.",
+      "Reproducción en segundo plano y notificaciones multimedia nativas.",
       "Soporte de ecualizador y decodificación de metadatos de audio."
     ],
     architecture: {
-      mobile: "Android Kotlin / Flutter Native Modules",
-      audioCore: "Go SDK Low-Latency Audio Decoding Engine",
+      frontend: "Android Kotlin / Flutter Native Modules",
+      backend: "Go SDK Low-Latency Audio Decoding Engine",
       modules: ["FLAC Streamer", "Tag Extractor", "Equalizer DSP"]
     },
-    localPath: "C:\\music",
     github: "https://github.com/lya0509"
   },
   {
@@ -260,22 +345,22 @@ const PROJECTS_DATA = [
     categoryLabel: "BACKEND & DATA",
     status: "STABLE",
     statusColor: "cyan",
-    completion: "95%",
+    environment: "Cliente privado",
+    repoStatus: "private",
     techStack: ["Python", "SQLite3", "Data Tables", "Desktop GUI"],
     summary: "Sistema para el control estricto de entradas, salidas, alertas de stock mínimo y reportes valorados de inventario.",
     highlights: [
       "Base de datos SQLite local optimizada con transacciones seguras.",
       "Alertas automáticas de existencias críticas y sugerencias de reabastecimiento.",
-      "Búsqueda instantánea con filtros por categoría, código de barras y proveedor.",
+      "Búsqueda instantánea con filtros por categoría, código y proveedor.",
       "Exportación de balances de inventario y kardex de productos."
     ],
     architecture: {
-      application: "Python GUI Architecture",
-      database: "SQLite3 Relational Storage (`inventario.db`)",
+      frontend: "Python GUI Architecture",
+      backend: "SQLite3 Relational Storage",
       modules: ["Kardex Engine", "Alert Matrix", "Catalog Management"]
     },
-    localPath: "C:\\Inventario_app_py",
-    github: "https://github.com/lya0509"
+    github: ""
   },
   {
     id: "scouts-web-portal",
@@ -285,44 +370,44 @@ const PROJECTS_DATA = [
     categoryLabel: "BACKEND & DATA",
     status: "DEPLOYED",
     statusColor: "cyan",
-    completion: "95%",
+    environment: "Producción",
+    repoStatus: "private",
     techStack: ["PHP", "MySQL", "phpMyAdmin", "HTML5/CSS3"],
     summary: "Panel web administrativo para registro, consulta y administración integral de miembros scouts agrupados por ramas y unidades.",
     highlights: [
       "Conexión relacional MySQL administrada con phpMyAdmin.",
       "Vistas detalladas de grupos completos y hojas de vida scouts.",
       "Validación de datos en servidor para expedientes de jóvenes y dirigentes.",
-      "Alojamiento local y en servidores de producción Apache/XAMPP."
+      "Despliegue en servidores Apache/XAMPP."
     ],
     architecture: {
       frontend: "HTML5 + Responsive CSS UI",
       backend: "PHP Data Processor + MySQL Database",
       modules: ["Guardar Miembro", "Visor Grupo Completo", "Filtro Ramas"]
     },
-    localPath: "C:\\xampp\\htdocs\\scouts",
-    github: "https://github.com/lya0509"
+    github: ""
   },
   {
     id: "nexon-landing",
     title: "NEXON - Innovation Redefined",
     subtitle: "Landing Page Web de Alto Impacto",
     category: "web",
-    categoryLabel: "WEB & ENTERPRISE",
+    categoryLabel: "WEB & FULL-STACK",
     status: "ONLINE",
     statusColor: "cyan",
-    completion: "100%",
-    techStack: ["HTML5", "CSS3 Moderno", "Bebas Neue / DM Sans", "Micro-animations"],
-    summary: "Página web de aterrizaje con estética corporativa vanguardista, tipografía de impacto y animaciones sutiles orientada a conversión.",
+    environment: "Open Source",
+    repoStatus: "public",
+    techStack: ["HTML5", "CSS3", "Micro-animations"],
+    summary: "Página web de aterrizaje con estética corporativa, tipografía de impacto y animaciones sutiles orientada a conversión.",
     highlights: [
-      "Maquetación precisa con CSS Grid y Flexbox de alto rendimiento.",
-      "Estilo minimalista oscuro con contrastes de acento de alta visibilidad.",
-      "Diseño 100% responsivo adaptable a cualquier resolución de pantalla."
+      "Maquetación precisa con CSS Grid y Flexbox.",
+      "Contraste de acento de alta visibilidad en tema oscuro.",
+      "Diseño responsivo adaptable a escritorio y móvil."
     ],
     architecture: {
-      frontend: "Semantic HTML5 + Custom CSS3 Architecture",
+      frontend: "Semantic HTML5 + Custom CSS3",
       modules: ["Hero Showcase", "Feature Grid", "Interactive CTA"]
     },
-    localPath: "C:\\proyecto html",
     github: "https://github.com/lya0509"
   },
   {
@@ -333,8 +418,9 @@ const PROJECTS_DATA = [
     categoryLabel: "DATA & APIS",
     status: "OPERATIONAL",
     statusColor: "cyan",
-    completion: "96%",
-    techStack: ["JavaScript", "REST APIs", "OpenWeatherMap", "CSS3 Glassmorphism"],
+    environment: "Open Source",
+    repoStatus: "public",
+    techStack: ["JavaScript", "REST APIs", "OpenWeatherMap", "CSS3"],
     summary: "Aplicación de telemetría meteorológica en tiempo real con consumo de APIs climáticas, procesamiento de variables atmosféricas y pronósticos.",
     highlights: [
       "Consumo asíncrono y mapeo de datos de OpenWeatherMap REST API.",
@@ -342,59 +428,140 @@ const PROJECTS_DATA = [
       "Geolocalización automática y buscador de coordenadas globales."
     ],
     architecture: {
-      frontend: "Modern JavaScript (Fetch API / Async-Await)",
-      apiGateway: "OpenWeatherMap REST Endpoints",
+      frontend: "JavaScript (Fetch API / Async-Await)",
+      backend: "OpenWeatherMap REST Endpoints",
       modules: ["Data Formatter", "Atmospheric Radar", "Forecast Timeline"]
     },
-    localPath: "C:\\Portafolio",
     github: "https://github.com/lya0509"
   }
 ];
 
-// Arsenal Tecnológico y Matriz de Energía
+// Arsenal Tecnológico basado en niveles de evidencia reales (sin porcentajes subjetivos)
 const ARSENAL_DATA = {
   frontend: {
     title: "FRONTEND ARCHITECTURE",
-    tag: "SYS_PWR: 92%",
-    powerPercent: 92,
+    tag: "WEB & UI",
+    icon: "code",
     skills: [
-      { name: "React / React Native", level: 90, desc: "Hooks, Router, Expo SDK, Reanimated, SPA & Mobile", icon: "⚛️" },
-      { name: "TypeScript / JavaScript ES6+", level: 92, desc: "Tipado estricto, interfaces, programación funcional, Async/Await", icon: "TS" },
-      { name: "HTML5 / CSS3 / SCSS", level: 95, desc: "CSS Grid, Flexbox, Micro-animations, responsive design", icon: "🎨" },
-      { name: "Vite / Webpack / Tooling", level: 88, desc: "Bundling ultrarrápido, optimización de assets, ESLint", icon: "⚡" }
-    ]
-  },
-  backend: {
-    title: "BACKEND & LOGIC",
-    tag: "SYS_PWR: 90%",
-    powerPercent: 90,
-    skills: [
-      { name: "Python", level: 92, desc: "FastAPI, Uvicorn, SQLAlchemy, Tkinter, PyInstaller, Scripts", icon: "🐍" },
-      { name: "Kotlin / Java / C++", level: 82, desc: "Android Studio nativo, lógica de sistemas, algoritmos", icon: "☕" },
-      { name: "PHP / Web Servers", level: 85, desc: "Apache/XAMPP, endpoints REST, phpMyAdmin", icon: "🐘" },
-      { name: "REST APIs & Docker", level: 86, desc: "Diseño de APIs, microservicios, Docker Compose, Swagger/OpenAPI", icon: "🐳" }
+      {
+        name: "React / TypeScript",
+        tier: "Producción",
+        tierKey: "production",
+        desc: "SPAs modulares, hooks, tipado estricto, dashboards financieros y corporativos.",
+        projects: ["condominio-parcela28", "yv-control-horas", "event-platform"]
+      },
+      {
+        name: "HTML5 / CSS3 Responsive",
+        tier: "Producción",
+        tierKey: "production",
+        desc: "CSS Grid, Flexbox, accesibilidad, rendimiento y micro-interacciones.",
+        projects: ["nexon-landing", "scouts-web-portal", "weather-intel-app"]
+      },
+      {
+        name: "Vite & Tooling Moderno",
+        tier: "Proyectos reales",
+        tierKey: "real",
+        desc: "Bundling rápido, variables de entorno y organización de assets.",
+        projects: ["condominio-parcela28", "yv-control-horas"]
+      }
     ]
   },
   mobile: {
     title: "MOBILE ECOSYSTEM",
-    tag: "SYS_PWR: 91%",
-    powerPercent: 91,
+    tag: "IOS & ANDROID",
+    icon: "smartphone",
     skills: [
-      { name: "Flutter / Dart", level: 88, desc: "Material UI, Cupertino, QR Scanner, State Management", icon: "📱" },
-      { name: "React Native / Expo", level: 94, desc: "Multiplataforma iOS & Android, Haptics, Expo 54-56", icon: "📱" },
-      { name: "Android Studio", level: 85, desc: "Despliegue de APKs, Gradle, testing en emulador y físico", icon: "🤖" },
-      { name: "Flet (Python for Mobile)", level: 84, desc: "Interfaces interactivas multiplataforma con Python", icon: "🐍" }
+      {
+        name: "React Native / Expo",
+        tier: "Producción",
+        tierKey: "production",
+        desc: "Apps multiplataforma (Expo 54–56), Reanimated, haptics y sincronización cloud.",
+        projects: ["plan-progresivo-scout", "domino-score"]
+      },
+      {
+        name: "Flutter / Dart",
+        tier: "Producción",
+        tierKey: "production",
+        desc: "Escaneo QR de campo, cronometraje en vivo y operación multiplataforma.",
+        projects: ["runner-scout-2026", "app-qr-scout"]
+      },
+      {
+        name: "Kotlin / Android Nativo",
+        tier: "En aprendizaje",
+        tierKey: "learning",
+        desc: "Exploración de módulos nativos, audio FLAC y servicios en segundo plano.",
+        projects: ["music-streaming-core"]
+      }
+    ]
+  },
+  backend: {
+    title: "BACKEND & INFRAESTRUCTURA",
+    tag: "APIS & SERVERS",
+    icon: "cpu",
+    skills: [
+      {
+        name: "Python / FastAPI",
+        tier: "Proyectos reales",
+        tierKey: "real",
+        desc: "APIs REST con Pydantic, SQLAlchemy, automatización y bots asíncronos.",
+        projects: ["yv-control-horas", "event-platform", "venezuela-bot-platform"]
+      },
+      {
+        name: "Docker & Compose",
+        tier: "Proyectos reales",
+        tierKey: "real",
+        desc: "Entornos reproducibles y aislamiento de servicios frontend/API/conectores.",
+        projects: ["yv-control-horas"]
+      },
+      {
+        name: "PHP & Servidores Apache",
+        tier: "Producción",
+        tierKey: "production",
+        desc: "Portales administrativos y validación server-side con MySQL.",
+        projects: ["scouts-web-portal"]
+      },
+      {
+        name: "Go SDK (Audio Core)",
+        tier: "En aprendizaje",
+        tierKey: "learning",
+        desc: "Investigación de decodificación de audio de baja latencia.",
+        projects: ["music-streaming-core"]
+      }
     ]
   },
   data: {
     title: "DATABASES & DATA SCIENCE",
-    tag: "SYS_PWR: 89%",
-    powerPercent: 89,
+    tag: "SQL & ANALYTICS",
+    icon: "database",
     skills: [
-      { name: "PostgreSQL & Supabase", level: 92, desc: "Diseño relacional, llaves foráneas, RLS, Realtime Sync", icon: "🐘" },
-      { name: "MySQL & SQLite", level: 94, desc: "Consultas complejas, transacciones seguras, phpMyAdmin", icon: "🗄️" },
-      { name: "Data Analysis & Python ML", level: 86, desc: "Pandas, NumPy, limpieza de datos, modelos predictivos en formación", icon: "📊" },
-      { name: "Microsoft Access & Excel", level: 90, desc: "Modelado relacional, automatización y carga masiva de datos", icon: "📑" }
+      {
+        name: "PostgreSQL & Supabase",
+        tier: "Producción",
+        tierKey: "production",
+        desc: "Modelado relacional, políticas RLS, autenticación y sync en tiempo real.",
+        projects: ["condominio-parcela28", "plan-progresivo-scout", "domino-score"]
+      },
+      {
+        name: "MySQL & SQLite",
+        tier: "Producción",
+        tierKey: "production",
+        desc: "Transacciones locales/remotas, inventarios, facturación y reportes contables.",
+        projects: ["app-maria-contable", "inventario-app-py", "scouts-web-portal"]
+      },
+      {
+        name: "Firebase Cloud Firestore",
+        tier: "Proyectos reales",
+        tierKey: "real",
+        desc: "Sincronización en vivo para cronometraje deportivo y eventos.",
+        projects: ["runner-scout-2026"]
+      },
+      {
+        name: "Pandas, NumPy & ML",
+        tier: "En aprendizaje",
+        tierKey: "learning",
+        desc: "Limpieza de datos masivos, análisis exploratorio y fundamentos de ML.",
+        projects: ["plan-progresivo-scout", "runner-scout-2026"]
+      }
     ]
   }
 };

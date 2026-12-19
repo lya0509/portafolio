@@ -1,7 +1,8 @@
 /**
- * STARK_OS Application Controller (Juan Laya Portfolio)
+ * SPIDEY_OS Application Controller (Juan Laya Portfolio)
  */
 document.addEventListener("DOMContentLoaded", () => {
+  initRecruiterMode();
   initTelemetryClock();
   initNavigation();
   initAudioToggle();
@@ -10,32 +11,61 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectFilters();
   renderArsenal();
   initCommsTerminal();
+  initCopyEmail();
   initModalInspector();
   initInitiateScanBtn();
 });
 
 /* ==========================================================================
-   1. TELEMETRY CLOCK & LIVE STATS
+   1. RECRUITER VIEW / HUD MODE TOGGLE (persisted in localStorage)
+   ========================================================================== */
+function initRecruiterMode() {
+  const btn = document.getElementById("recruiterModeBtn");
+  const label = document.getElementById("recruiterModeLabel");
+  const STORAGE_KEY = "spidey_recruiter_mode";
+
+  function applyMode(isRecruiter) {
+    document.body.classList.toggle("recruiter-mode", isRecruiter);
+    if (btn) {
+      btn.classList.toggle("active", isRecruiter);
+      btn.setAttribute("aria-pressed", String(isRecruiter));
+      btn.setAttribute(
+        "title",
+        isRecruiter ? "Volver a HUD Mode" : "Cambiar a Recruiter View"
+      );
+    }
+    if (label) {
+      label.textContent = isRecruiter ? "HUD Mode" : "Recruiter View";
+    }
+    localStorage.setItem(STORAGE_KEY, isRecruiter ? "1" : "0");
+  }
+
+  const saved = localStorage.getItem(STORAGE_KEY) === "1";
+  applyMode(saved);
+
+  window.toggleRecruiterMode = function () {
+    applyMode(!document.body.classList.contains("recruiter-mode"));
+    if (window.hudAudio) window.hudAudio.playClick();
+  };
+
+  if (btn) {
+    btn.addEventListener("click", window.toggleRecruiterMode);
+  }
+}
+
+/* ==========================================================================
+   2. TELEMETRY CLOCK
    ========================================================================== */
 function initTelemetryClock() {
   const clockEl = document.getElementById("hudClock");
-  const latencyEl = document.getElementById("hudLatency");
 
   function update() {
+    if (!clockEl) return;
     const now = new Date();
     const hours = String(now.getHours()).padStart(2, "0");
     const mins = String(now.getMinutes()).padStart(2, "0");
     const secs = String(now.getSeconds()).padStart(2, "0");
-    
-    if (clockEl) {
-      clockEl.textContent = `${hours}:${mins}:${secs} LOC`;
-    }
-
-    // Variación sutil de latencia simulada
-    if (latencyEl && Math.random() < 0.15) {
-      const lat = Math.floor(18 + Math.random() * 12);
-      latencyEl.textContent = `${lat}ms`;
-    }
+    clockEl.textContent = `${hours}:${mins}:${secs}`;
   }
 
   update();
@@ -43,15 +73,15 @@ function initTelemetryClock() {
 }
 
 /* ==========================================================================
-   2. MODULE NAVIGATION & TABS
+   3. MODULE NAVIGATION & TABS
    ========================================================================== */
 function initNavigation() {
   const tabs = document.querySelectorAll(".nav-tab");
   const modules = document.querySelectorAll(".hud-module");
 
   function switchTab(targetId) {
-    tabs.forEach(t => t.classList.remove("active"));
-    modules.forEach(m => m.classList.remove("active"));
+    tabs.forEach((t) => t.classList.remove("active"));
+    modules.forEach((m) => m.classList.remove("active"));
 
     const activeTab = document.querySelector(`.nav-tab[data-target="${targetId}"]`);
     const activeModule = document.getElementById(targetId);
@@ -63,18 +93,14 @@ function initNavigation() {
     }
   }
 
-  tabs.forEach(tab => {
+  tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const targetId = tab.getAttribute("data-target");
       switchTab(targetId);
       window.location.hash = targetId.replace("module-", "");
     });
-    tab.addEventListener("mouseenter", () => {
-      if (window.hudAudio) window.hudAudio.playHover();
-    });
   });
 
-  // Manejar Hash inicial en la URL
   const hash = window.location.hash.replace("#", "");
   if (hash) {
     const targetModule = `module-${hash}`;
@@ -84,14 +110,13 @@ function initNavigation() {
   }
 }
 
-// Botón de navegación rápida global
-window.goToModule = function(moduleId) {
+window.goToModule = function (moduleId) {
   const tab = document.querySelector(`.nav-tab[data-target="${moduleId}"]`);
   if (tab) tab.click();
 };
 
 /* ==========================================================================
-   3. AUDIO TOGGLE
+   4. AUDIO TOGGLE
    ========================================================================== */
 function initAudioToggle() {
   const btn = document.getElementById("audioToggleBtn");
@@ -101,12 +126,12 @@ function initAudioToggle() {
   function updateUI() {
     if (window.hudAudio.enabled) {
       btn.classList.remove("muted");
-      if (icon) icon.textContent = "🔊";
+      if (icon && window.getHudIcon) icon.innerHTML = window.getHudIcon("audio", 16);
       btn.setAttribute("title", "Audio HUD: ACTIVO");
     } else {
       btn.classList.add("muted");
-      if (icon) icon.textContent = "🔇";
-      btn.setAttribute("title", "Audio HUD: MUTED");
+      if (icon && window.getHudIcon) icon.innerHTML = window.getHudIcon("audioOff", 16);
+      btn.setAttribute("title", "Audio HUD: SILENCIADO");
     }
   }
 
@@ -119,7 +144,7 @@ function initAudioToggle() {
 }
 
 /* ==========================================================================
-   4. FULLSCREEN TOGGLE
+   5. FULLSCREEN TOGGLE
    ========================================================================== */
 function initFullscreenToggle() {
   const btn = document.getElementById("fullscreenBtn");
@@ -136,120 +161,203 @@ function initFullscreenToggle() {
 }
 
 /* ==========================================================================
-   5. PROJECTS GRID & FILTERING
+   6. PROJECTS GRID & FILTERING (with tech search from Command Palette)
    ========================================================================== */
 window.currentProjectFilter = "all";
+window.currentProjectSearch = "";
 
-function renderProjects(filterCategory = "all") {
+function renderProjects(filterCategory = "all", searchTerm = "") {
   window.currentProjectFilter = filterCategory;
+  window.currentProjectSearch = searchTerm;
+
   const container = document.getElementById("projectsGrid");
-  if (!container || !PROJECTS_DATA) return;
+  const banner = document.getElementById("projectSearchBanner");
+  const bannerText = document.getElementById("projectSearchText");
+  if (!container || typeof PROJECTS_DATA === "undefined") return;
 
-  const filtered = filterCategory === "all" 
-    ? PROJECTS_DATA 
-    : PROJECTS_DATA.filter(p => p.category === filterCategory);
+  let filtered =
+    filterCategory === "all"
+      ? PROJECTS_DATA
+      : PROJECTS_DATA.filter((p) => p.category === filterCategory);
 
-  const inspectText = window.i18n ? window.i18n.t("btnInspect") : "INSPECCIONAR ARQUITECTURA";
+  if (searchTerm) {
+    const q = searchTerm.toLowerCase();
+    filtered = filtered.filter((p) => {
+      const hay = `${p.title} ${p.subtitle} ${p.summary} ${(p.techStack || []).join(" ")}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
 
-  container.innerHTML = filtered.map(proj => `
-    <div class="hud-card project-card" onclick="openProjectModal('${proj.id}')" data-id="${proj.id}">
-      <div>
-        <div class="project-header">
-          <span class="project-category-tag">[ ${proj.categoryLabel} ]</span>
-          <span class="project-status-pill ${proj.statusColor === 'orange' ? 'orange' : ''}">
-            ● ${proj.status}
-          </span>
-        </div>
-        <h3 class="project-title">${proj.title}</h3>
-        <p class="project-subtitle">${proj.subtitle}</p>
-        <p class="project-summary">${proj.summary}</p>
-      </div>
+  if (banner && bannerText) {
+    if (searchTerm) {
+      banner.classList.add("visible");
+      bannerText.textContent = `Filtrando por "${searchTerm}" — ${filtered.length} resultado(s)`;
+    } else {
+      banner.classList.remove("visible");
+    }
+  }
 
-      <div>
-        <div class="project-tech-pills">
-          ${proj.techStack.map(t => `<span class="tech-pill">${t}</span>`).join("")}
-        </div>
-        <div class="project-footer">
-          <span class="project-path">${proj.localPath}</span>
-          <span class="inspect-link">${inspectText} ↗</span>
-        </div>
-      </div>
-    </div>
-  `).join("");
+  const lockIcon = window.getHudIcon ? window.getHudIcon("lock", 12) : "";
+  const ghIcon = window.getHudIcon ? window.getHudIcon("github", 12) : "";
+
+  container.innerHTML = filtered
+    .map((proj) => {
+      const isPrivate = proj.repoStatus === "private";
+      const envText = proj.environment || "Proyecto";
+      const flagshipTag = proj.caseStudy
+        ? `<span class="flagship-chip">CASO DE ESTUDIO</span>`
+        : "";
+      const repoMeta = isPrivate
+        ? `<span class="project-env-badge">${lockIcon} ${envText} · Privado</span>`
+        : `<span class="project-env-badge">${ghIcon} ${envText} · Público</span>`;
+
+      return `
+        <button type="button" class="hud-card project-card project-card-btn" onclick="openProjectModal('${proj.id}')" data-id="${proj.id}">
+          <div>
+            <div class="project-header">
+              <span class="project-category-tag">${proj.categoryLabel}</span>
+              <span class="project-status-pill ${proj.statusColor === "orange" ? "orange" : ""}">
+                ${proj.status}
+              </span>
+            </div>
+            <h3 class="project-title">${proj.title}</h3>
+            <p class="project-subtitle">${proj.subtitle}</p>
+            <p class="project-summary">${proj.summary}</p>
+          </div>
+
+          <div>
+            <div class="project-tech-pills">
+              ${(proj.techStack || []).map((t) => `<span class="tech-pill">${t}</span>`).join("")}
+            </div>
+            <div class="project-footer">
+              ${repoMeta}
+              <span class="inspect-link">${flagshipTag || "Ver detalle ↗"}</span>
+            </div>
+          </div>
+        </button>
+      `;
+    })
+    .join("");
 }
 
-window.renderProjectsGrid = function() {
-  renderProjects(window.currentProjectFilter);
-  renderArsenal();
+window.filterProjectsBySearch = function (term) {
+  document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+  const allChip = document.querySelector('.filter-chip[data-category="all"]');
+  if (allChip) allChip.classList.add("active");
+  renderProjects("all", term);
 };
 
 function initProjectFilters() {
   const filterChips = document.querySelectorAll(".filter-chip");
-  filterChips.forEach(chip => {
+  filterChips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      filterChips.forEach(c => c.classList.remove("active"));
+      filterChips.forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
       const category = chip.getAttribute("data-category");
-      renderProjects(category);
+      renderProjects(category, "");
       if (window.hudAudio) window.hudAudio.playClick();
     });
   });
+
+  const clearBtn = document.getElementById("clearProjectSearchBtn");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      renderProjects("all", "");
+    });
+  }
 }
 
 /* ==========================================================================
-   6. ARSENAL (SKILLS) RENDERING WITH SEGMENTED HUD BARS
+   7. ARSENAL (EVIDENCE TIERS LINKED TO REAL PROJECTS)
    ========================================================================== */
 function renderArsenal() {
   const grid = document.getElementById("arsenalGrid");
-  if (!grid || !ARSENAL_DATA) return;
+  if (!grid || typeof ARSENAL_DATA === "undefined") return;
 
-  grid.innerHTML = Object.entries(ARSENAL_DATA).map(([key, section]) => {
-    // Generar 10 segmentos de barra de energía estilo Stark OS
-    const activeSegments = Math.round((section.powerPercent / 100) * 10);
-    const segmentsHtml = Array.from({ length: 10 }).map((_, idx) => 
-      `<div class="power-segment ${idx < activeSegments ? 'active' : ''}"></div>`
-    ).join("");
+  const projectNameById = {};
+  if (typeof PROJECTS_DATA !== "undefined") {
+    PROJECTS_DATA.forEach((p) => {
+      projectNameById[p.id] = p.title;
+    });
+  }
 
-    return `
-      <div class="hud-card arsenal-card">
-        <div class="hud-card-header">
-          <h3 class="hud-card-title">${section.title}</h3>
-          <span class="hud-sys-tag">${section.tag}</span>
-        </div>
-
-        <div class="power-meter-container">
-          <span style="font-family: var(--font-hud-mono); font-size: 0.72rem; color: var(--hud-cyan);">LOAD_CTRL:</span>
-          <div class="power-meter-bar">
-            ${segmentsHtml}
+  grid.innerHTML = Object.values(ARSENAL_DATA)
+    .map((section) => {
+      const iconSvg = window.getHudIcon ? window.getHudIcon(section.icon || "code", 16) : "";
+      return `
+        <div class="hud-card arsenal-card">
+          <div class="hud-card-header">
+            <h3 class="hud-card-title">${iconSvg} ${section.title}</h3>
+            <span class="hud-sys-tag">${section.tag}</span>
           </div>
-          <span style="font-family: var(--font-hud-mono); font-size: 0.75rem; color: #fff; font-weight: 700;">${section.powerPercent}%</span>
-        </div>
 
-        <div class="skills-list">
-          ${section.skills.map(s => `
-            <div class="skill-row">
-              <div class="skill-row-top">
-                <span class="skill-name">
-                  <span>${s.icon}</span> ${s.name}
-                </span>
-                <span class="skill-pct">[ PWR: ${s.level}% ]</span>
-              </div>
-              <p class="skill-desc">${s.desc}</p>
-            </div>
-          `).join("")}
+          <div class="skills-list">
+            ${section.skills
+              .map((s) => {
+                const links = (s.projects || [])
+                  .filter((id) => projectNameById[id])
+                  .map(
+                    (id) =>
+                      `<button type="button" class="evidence-project-link" onclick="openProjectModal('${id}')">${projectNameById[id]}</button>`
+                  )
+                  .join("");
+
+                return `
+                  <div class="skill-row">
+                    <div class="skill-row-top">
+                      <span class="skill-name">${s.name}</span>
+                      <span class="arsenal-tier-badge tier-${s.tierKey}">${s.tier}</span>
+                    </div>
+                    <p class="skill-desc">${s.desc}</p>
+                    ${links ? `<div class="evidence-links-row">${links}</div>` : ""}
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
         </div>
-      </div>
-    `;
-  }).join("");
+      `;
+    })
+    .join("");
 }
 
 /* ==========================================================================
-   7. MODAL INSPECTOR FOR PROJECTS
+   8. CASE STUDY DRAWER / MODAL INSPECTOR
    ========================================================================== */
+function buildArchSvg(diagram) {
+  if (!diagram) return "";
+  return `
+    <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de arquitectura: ${diagram.frontend} hacia ${diagram.api} hacia ${diagram.db}">
+      <defs>
+        <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#00d2ff" />
+        </marker>
+      </defs>
+      <rect x="10" y="20" width="165" height="80" rx="8" fill="#091524" stroke="#00d2ff" stroke-width="1.5"/>
+      <text x="92" y="45" text-anchor="middle" fill="#00f2fe" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">FRONTEND</text>
+      <text x="92" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.frontend}</text>
+      <text x="92" y="85" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="9">${diagram.frontendSub || ""}</text>
+
+      <line x1="175" y1="60" x2="213" y2="60" stroke="#00d2ff" stroke-width="1.8" marker-end="url(#archArrow)"/>
+
+      <rect x="218" y="20" width="165" height="80" rx="8" fill="#091524" stroke="#ff1744" stroke-width="1.5"/>
+      <text x="300" y="45" text-anchor="middle" fill="#ff6b81" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">API / BaaS</text>
+      <text x="300" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.api}</text>
+      <text x="300" y="85" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="9">${diagram.apiSub || ""}</text>
+
+      <line x1="383" y1="60" x2="421" y2="60" stroke="#00d2ff" stroke-width="1.8" marker-end="url(#archArrow)"/>
+
+      <rect x="426" y="20" width="164" height="80" rx="8" fill="#091524" stroke="#10ac84" stroke-width="1.5"/>
+      <text x="508" y="45" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">DB / INFRA</text>
+      <text x="508" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.db}</text>
+      <text x="508" y="85" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="9">${diagram.dbSub || ""}</text>
+    </svg>
+  `;
+}
+
 function initModalInspector() {
   const overlay = document.getElementById("projectModalOverlay");
   const closeBtn = document.getElementById("modalCloseBtn");
-
   if (!overlay) return;
 
   function closeModal() {
@@ -258,131 +366,193 @@ function initModalInspector() {
   }
 
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
-
   overlay.addEventListener("click", (e) => {
     if (e.target === overlay) closeModal();
   });
-
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay.classList.contains("open")) {
-      closeModal();
-    }
+    if (e.key === "Escape" && overlay.classList.contains("open")) closeModal();
   });
 
-  window.openProjectModal = function(projectId) {
-    const proj = PROJECTS_DATA.find(p => p.id === projectId);
+  window.openProjectModal = function (projectId) {
+    const proj = PROJECTS_DATA.find((p) => p.id === projectId);
     if (!proj) return;
 
-    document.getElementById("modalProjectCategory").textContent = `[ ${proj.categoryLabel} // SYS_ID: ${proj.id} ]`;
+    document.getElementById("modalProjectCategory").textContent = `${proj.categoryLabel} // ${proj.environment || proj.status}`;
     document.getElementById("modalProjectTitle").textContent = proj.title;
     document.getElementById("modalProjectSubtitle").textContent = proj.subtitle;
-    document.getElementById("modalProjectSummary").textContent = proj.summary;
-    document.getElementById("modalProjectPath").textContent = proj.localPath;
 
-    // Renderizar Highlights
-    const highlightsEl = document.getElementById("modalProjectHighlights");
-    highlightsEl.innerHTML = proj.highlights.map(h => `
-      <li style="margin-bottom: 0.4rem; color: var(--text-main); font-size: 0.92rem;">
-        <span style="color: var(--hud-cyan);">▹</span> ${h}
-      </li>
-    `).join("");
+    const caseWrap = document.getElementById("modalCaseStudyContainer");
+    const stdWrap = document.getElementById("modalStandardContainer");
 
-    // Renderizar Tech Stack
-    const techEl = document.getElementById("modalProjectTech");
-    techEl.innerHTML = proj.techStack.map(t => `<span class="tech-pill">${t}</span>`).join("");
+    if (proj.caseStudy) {
+      caseWrap.style.display = "block";
+      stdWrap.style.display = "none";
 
-    // Renderizar Arquitectura
-    const archEl = document.getElementById("modalProjectArch");
-    let archHtml = "";
-    if (proj.architecture.frontend) archHtml += `<p><strong>FRONTEND:</strong> ${proj.architecture.frontend}</p>`;
-    if (proj.architecture.backend) archHtml += `<p><strong>BACKEND:</strong> ${proj.architecture.backend}</p>`;
-    if (proj.architecture.infrastructure) archHtml += `<p><strong>INFRAESTRUCTURA:</strong> ${proj.architecture.infrastructure}</p>`;
-    if (proj.architecture.modules) archHtml += `<p><strong>SUBSISTEMAS:</strong> ${proj.architecture.modules.join(" • ")}</p>`;
-    archEl.innerHTML = archHtml;
+      document.getElementById("modalProblemText").textContent = proj.caseStudy.problem;
+      document.getElementById("modalArchSvgWrap").innerHTML = buildArchSvg(proj.caseStudy.architectureDiagram);
+      document.getElementById("modalDecisionsList").innerHTML = (proj.caseStudy.decisions || [])
+        .map((d) => `<li>${d}</li>`)
+        .join("");
+      document.getElementById("modalImpactList").innerHTML = (proj.caseStudy.impact || [])
+        .map((i) => `<li>${i}</li>`)
+        .join("");
+    } else {
+      caseWrap.style.display = "none";
+      stdWrap.style.display = "block";
 
-    // Enlace GitHub
-    const ghBtn = document.getElementById("modalGithubBtn");
-    if (ghBtn) ghBtn.setAttribute("href", proj.github);
+      document.getElementById("modalProjectSummary").textContent = proj.summary;
+      document.getElementById("modalProjectHighlights").innerHTML = (proj.highlights || [])
+        .map((h) => `<li>${h}</li>`)
+        .join("");
+
+      const archEl = document.getElementById("modalProjectArch");
+      const lines = [];
+      if (proj.architecture.frontend) lines.push(`<p><strong>FRONTEND:</strong> ${proj.architecture.frontend}</p>`);
+      if (proj.architecture.backend) lines.push(`<p><strong>BACKEND:</strong> ${proj.architecture.backend}</p>`);
+      if (proj.architecture.bot) lines.push(`<p><strong>BOT:</strong> ${proj.architecture.bot}</p>`);
+      if (proj.architecture.infrastructure) lines.push(`<p><strong>INFRA:</strong> ${proj.architecture.infrastructure}</p>`);
+      if (proj.architecture.modules) lines.push(`<p><strong>MÓDULOS:</strong> ${proj.architecture.modules.join(" • ")}</p>`);
+      archEl.innerHTML = lines.join("");
+    }
+
+    document.getElementById("modalProjectTech").innerHTML = (proj.techStack || [])
+      .map((t) => `<span class="tech-pill">${t}</span>`)
+      .join("");
+
+    document.getElementById("modalProjectEnv").textContent = `Entorno: ${proj.environment || "Proyecto"} · Estado: ${proj.status}`;
+
+    const repoArea = document.getElementById("modalRepoStatusArea");
+    if (proj.repoStatus === "private") {
+      const lockIcon = window.getHudIcon ? window.getHudIcon("lock", 14) : "";
+      repoArea.innerHTML = `<span class="repo-private-badge">${lockIcon} Repo privado — arquitectura bajo solicitud</span>`;
+    } else {
+      const ghIcon = window.getHudIcon ? window.getHudIcon("github", 14) : "";
+      repoArea.innerHTML = `
+        <a href="${proj.github || "https://github.com/lya0509"}" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-outline" style="font-size: 0.75rem; padding: 0.45rem 1rem;">
+          ${ghIcon} Ver en GitHub ↗
+        </a>
+      `;
+    }
 
     overlay.classList.add("open");
     if (window.hudAudio) window.hudAudio.playOpenModal();
+    if (closeBtn) setTimeout(() => closeBtn.focus(), 40);
   };
 }
 
 /* ==========================================================================
-   8. SECURE CHANNEL TERMINAL (COMMS / CONTACT)
+   9. CONTACT FORM (configurable endpoint) & COPY EMAIL
    ========================================================================== */
 function initCommsTerminal() {
   const form = document.getElementById("secureChannelForm");
   const statusEl = document.getElementById("transmissionStatus");
   const loader = document.getElementById("terminalLoader");
   const progressBar = document.getElementById("terminalProgressBar");
-
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("commName").value.trim();
     const email = document.getElementById("commEmail").value.trim();
     const message = document.getElementById("commMessage").value.trim();
 
     if (!name || !email || !message) {
-      if (statusEl) statusEl.innerHTML = `<span style="color: var(--hud-amber);">⚠ ERROR: TODOS LOS CAMPOS SON REQUERIDOS</span>`;
-      if (window.hudAudio) window.hudAudio.playBeep(250, 0.2, "sawtooth");
+      if (statusEl) {
+        statusEl.innerHTML = `<span style="color: var(--hud-amber);">Completa todos los campos antes de enviar.</span>`;
+      }
       return;
     }
 
-    // Iniciar simulación de encriptación y transmisión
-    if (loader) loader.classList.add("active");
-    if (progressBar) progressBar.style.width = "0%";
-    if (statusEl) statusEl.innerHTML = `<span class="telemetry-live-dot"></span> ENCRIPTANDO PAQUETE (AES-256)...`;
-    if (window.hudAudio) window.hudAudio.playScanPulse();
+    const endpoint = (form.getAttribute("data-endpoint") || "").trim();
 
-    let progress = 0;
-    const interval = setInterval(() => {
-      progress += 20;
-      if (progressBar) progressBar.style.width = `${progress}%`;
-      
-      if (progress === 40) {
-        if (statusEl) statusEl.innerHTML = `<span class="telemetry-live-dot"></span> ESTABLECIENDO ENLACE SEGURO...`;
-      } else if (progress === 80) {
-        if (statusEl) statusEl.innerHTML = `<span class="telemetry-live-dot"></span> TRANSMITIENDO PAYLOAD...`;
-      } else if (progress >= 100) {
-        clearInterval(interval);
-        if (loader) loader.classList.remove("active");
-        if (statusEl) {
-          statusEl.innerHTML = `<span style="color: #10ac84;">✔ TRANSMISIÓN COMPLETADA EXITOSAMENTE</span>`;
-        }
-        if (window.hudAudio) window.hudAudio.playTransmissionSuccess();
-
-        // Preparar opciones de contacto directo
-        const mailSubject = encodeURIComponent(`[CONTACTO PORTAFOLIO] - ${name}`);
-        const mailBody = encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`);
-        
-        // Abrir cliente de correo o WhatsApp
-        setTimeout(() => {
-          window.location.href = `mailto:juanluislaya@gmail.com?subject=${mailSubject}&body=${mailBody}`;
-        }, 1200);
-
-        form.reset();
+    if (!endpoint) {
+      // Fallback honesto cuando aún no hay endpoint Formspree/Web3Forms configurado
+      if (statusEl) {
+        statusEl.innerHTML = `<span style="color: var(--hud-amber);">Envío web aún no configurado en este entorno. Usa "Copiar correo" o abre tu cliente de correo.</span>`;
       }
-    }, 250);
+      const mailSubject = encodeURIComponent(`[Portafolio] Contacto de ${name}`);
+      const mailBody = encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:juanluislaya@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+      return;
+    }
+
+    try {
+      if (loader) loader.classList.add("active");
+      if (progressBar) progressBar.style.width = "60%";
+      if (statusEl) statusEl.textContent = "Enviando mensaje...";
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, email, message })
+      });
+
+      if (!res.ok) throw new Error("Error HTTP al enviar");
+
+      if (progressBar) progressBar.style.width = "100%";
+      if (statusEl) {
+        statusEl.innerHTML = `<span style="color: #4ade80;">Mensaje enviado correctamente. Gracias por escribir.</span>`;
+      }
+      if (window.hudAudio) window.hudAudio.playTransmissionSuccess();
+      form.reset();
+    } catch {
+      if (statusEl) {
+        statusEl.innerHTML = `<span style="color: var(--hud-spidey-red);">No se pudo enviar por el formulario. Escribe directo a juanluislaya@gmail.com.</span>`;
+      }
+    } finally {
+      setTimeout(() => {
+        if (loader) loader.classList.remove("active");
+        if (progressBar) progressBar.style.width = "0%";
+      }, 600);
+    }
   });
 }
 
+function initCopyEmail() {
+  const btn = document.getElementById("copyEmailBtn");
+  const iconEl = document.getElementById("copyEmailIcon");
+  const labelEl = document.getElementById("copyEmailLabel");
+  const EMAIL = "juanluislaya@gmail.com";
+
+  window.copyPortfolioEmail = async function () {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const temp = document.createElement("textarea");
+      temp.value = EMAIL;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+    }
+
+    if (btn) btn.classList.add("copied");
+    if (iconEl && window.getHudIcon) iconEl.innerHTML = window.getHudIcon("check", 15);
+    if (labelEl) labelEl.textContent = "¡Copiado!";
+    if (window.hudAudio) window.hudAudio.playClick();
+
+    setTimeout(() => {
+      if (btn) btn.classList.remove("copied");
+      if (iconEl && window.getHudIcon) iconEl.innerHTML = window.getHudIcon("copy", 15);
+      if (labelEl) labelEl.textContent = "Copiar correo";
+    }, 2200);
+  };
+
+  if (btn) btn.addEventListener("click", window.copyPortfolioEmail);
+}
+
 /* ==========================================================================
-   9. INITIATE SCAN & SPIDEY TRACKER BUTTONS
+   10. RADAR RESCAN BUTTON
    ========================================================================== */
 function initInitiateScanBtn() {
-  const scanBtn = document.getElementById("initiateScanBtn");
   const trackerThwipBtn = document.getElementById("trackerThwipBtn");
+  if (!trackerThwipBtn) return;
 
-  function triggerSpideyScan() {
+  trackerThwipBtn.addEventListener("click", () => {
     if (window.randomizeTrackerRadar) {
       window.randomizeTrackerRadar();
-    } else if (window.spideyTracker) {
-      window.spideyTracker.triggerSpiderSense();
-      window.spideyTracker.spidey.angleVel += (Math.random() - 0.5) * 0.12;
     }
     if (window.spiderNetwork) {
       window.spiderNetwork.shootWebBurst(window.innerWidth / 2, window.innerHeight * 0.35);
@@ -390,9 +560,5 @@ function initInitiateScanBtn() {
     if (window.hudAudio) {
       window.hudAudio.playThwip();
     }
-  }
-
-  if (scanBtn) scanBtn.addEventListener("click", triggerSpideyScan);
-  if (trackerThwipBtn) trackerThwipBtn.addEventListener("click", triggerSpideyScan);
+  });
 }
-

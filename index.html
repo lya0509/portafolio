@@ -3,75 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juan Laya // Systems Engineer & Developer - SPIDER_OS (Spider-Man Edition)</title>
-  <meta name="description" content="Portafolio interactivo de Juan Laya inspirado en el universo de Spider-Man y tecnología arácnida. Estudiante de Ingeniería de Sistemas, Desarrollador Full-Stack, Mobile (React Native, Flutter) y Data Science." />
+  <title>Juan Laya — Full-Stack &amp; Software Developer (Web &amp; Mobile)</title>
+  <meta name="description" content="Portafolio técnico de Juan Laya: Full-Stack &amp; Software Developer (Web &amp; Mobile). Proyectos reales en React, TypeScript, React Native, Flutter, Python (FastAPI), Docker, Supabase y PostgreSQL." />
   <meta name="author" content="Juan Laya" />
   <meta name="theme-color" content="#05080e" />
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@400;700;900&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:title" content="Juan Laya — Full-Stack &amp; Software Developer (Web &amp; Mobile)" />
+  <meta property="og:description" content="Proyectos reales, casos de estudio de arquitectura y experiencia práctica en Web, Mobile, Backend y Bases de Datos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/spidey/amazing_spiderman_logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Juan Laya — Full-Stack &amp; Software Developer (Web &amp; Mobile)" />
+  <meta name="twitter:description" content="Casos de estudio de arquitectura y desarrollo Full-Stack / Mobile." />
+
+  <!-- Google Fonts (2 families only for performance) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/hud-components.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/recruiter-mode.css" />
 </head>
 <body>
 
-  <!-- Fullscreen Interactive Spider Web Canvas (Spider-Man Neural Web Simulation) -->
-  <canvas id="spiderBgCanvas"></canvas>
+  <!-- Fullscreen Interactive Spider Web Canvas -->
+  <canvas id="spiderBgCanvas" aria-hidden="true"></canvas>
 
   <div id="app-container">
 
     <!-- ==========================================================================
-         TOPBAR / HUD HEADER (SPIDER-MAN SUIT INTERFACE)
+         TOPBAR / HUD HEADER
          ========================================================================== -->
     <header class="hud-header">
       <div class="brand-section">
-        <div class="brand-logo" onclick="goToModule('module-core')">
-          <div class="brand-emblem">🕷</div>
-          <div class="brand-logo-text">SPIDEY<span>_OS</span></div>
-        </div>
-        <span class="brand-badge" data-i18n="brandBadge">TRAJE_HUD // JUAN_LAYA // MARK_06</span>
+        <button type="button" class="brand-logo" onclick="goToModule('module-core')" aria-label="Ir al inicio SPIDEY_OS">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M9 11h6v4a3 3 0 0 1-6 0v-4Z"/><path d="M9 10 5 6M15 10l4-4M9 12H4l-1 3M15 12h5l1 3M9 15l-4 3-1 3M15 15l4 3 1 3"/></svg>
+          </span>
+          <span class="brand-logo-text">SPIDEY<span>_OS</span></span>
+        </button>
+        <span class="brand-badge">JUAN_LAYA // MARK_06</span>
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="hud-nav" aria-label="Navegación del Sistema">
-        <button class="nav-tab active" data-target="module-core" data-i18n="navCore">INICIO</button>
-        <button class="nav-tab" data-target="module-projects" data-i18n="navProjects">PROYECTOS</button>
-        <button class="nav-tab" data-target="module-arsenal" data-i18n="navArsenal">ARSENAL</button>
-        <button class="nav-tab" data-target="module-diagnostics" data-i18n="navDiagnostics">DIAGNÓSTICO</button>
-        <button class="nav-tab" data-target="module-comms" data-i18n="navComms">CONTACTO</button>
-      </nav>
+      <div class="hud-nav-wrap">
+        <nav class="hud-nav" aria-label="Navegación del Sistema">
+          <button type="button" class="nav-tab active" data-target="module-core">INICIO</button>
+          <button type="button" class="nav-tab" data-target="module-projects">PROYECTOS</button>
+          <button type="button" class="nav-tab" data-target="module-arsenal">ARSENAL</button>
+          <button type="button" class="nav-tab" data-target="module-diagnostics">DIAGNÓSTICO</button>
+          <button type="button" class="nav-tab" data-target="module-comms">CONTACTO</button>
+        </nav>
+      </div>
 
-      <!-- Telemetry Controls & Language Switcher -->
+      <!-- Telemetry & Utility Controls -->
       <div class="header-telemetry">
         <div class="telemetry-item">
-          <span class="telemetry-label" data-i18n="telemetrySense">SENTIDO_ARÁCNIDO</span>
-          <span class="telemetry-val" style="color: var(--hud-spidey-red);" id="spiderSenseStatus" data-i18n="telemetrySenseVal">100% ACTIVO</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label" data-i18n="telemetryTime">HORA_SISTEMA</span>
-          <span class="telemetry-val" id="hudClock">12:00:00 LOC</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label" data-i18n="telemetryPing">PING_RED</span>
-          <span class="telemetry-val" id="hudLatency">22ms</span>
+          <span class="telemetry-label">HORA</span>
+          <span class="telemetry-val" id="hudClock">12:00:00</span>
         </div>
 
-        <!-- Botón de Cambio de Idioma ES / EN -->
-        <button class="lang-btn" id="langToggleBtn" title="Cambiar Idioma / Switch Language" aria-label="Cambiar Idioma">
-          <span>🌐</span>
-          <span id="langLabel">ES</span>
+        <button type="button" class="mode-toggle-btn" id="recruiterModeBtn" title="Alternar entre HUD Mode y Recruiter View" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+          <span class="mode-toggle-label" id="recruiterModeLabel">Recruiter View</span>
         </button>
 
-        <button class="audio-btn" id="audioToggleBtn" title="Audio HUD: ACTIVO" aria-label="Alternar Audio">
-          <span id="audioIcon">🔊</span>
+        <button type="button" class="cmd-trigger-btn" id="cmdPaletteBtn" title="Abrir paleta de comandos (Ctrl+K)" aria-label="Abrir paleta de comandos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="cmd-trigger-kbd">Ctrl+K</span>
         </button>
-        <button class="fullscreen-btn" id="fullscreenBtn" title="Pantalla Completa" aria-label="Pantalla Completa">
-          <span>⛶</span>
+
+        <button type="button" class="audio-btn" id="audioToggleBtn" title="Audio HUD: ACTIVO" aria-label="Alternar Audio">
+          <span id="audioIcon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="fullscreen-btn" id="fullscreenBtn" title="Pantalla Completa" aria-label="Pantalla Completa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
         </button>
       </div>
     </header>
@@ -86,52 +102,55 @@
            ========================================================================== -->
       <section id="module-core" class="hud-module active">
         <div class="core-layout">
-          
+
           <!-- Hero Identity Card -->
           <div class="hud-card hero-profile-card">
             <div>
-              <div class="profile-id-badge" data-i18n="heroSysId">
-                ID_SIS: #06-ALPHA // SINCRONIZACIÓN NEURAL DEL TRAJE
+              <div class="profile-id-badge">
+                ID_SIS: #06-ALPHA // DISPONIBLE PARA PROYECTOS Y EMPLEO
               </div>
               <h1 class="hero-name">JUAN LAYA</h1>
-              <div class="hero-title" data-i18n="heroRole">DESARROLLADOR FULL-STACK // DATA SCIENCE & MACHINE LEARNING</div>
-              <p class="hero-bio" data-i18n="heroDesc">
-                Estudiante de Ingeniería de Sistemas (6to semestre) con pasión por la arquitectura de software, desarrollo web de alto rendimiento, aplicaciones móviles multiplataforma (React Native / Flutter) y diseño de bases de datos. Impulsado por el aprendizaje continuo en <strong>Data Science, Machine Learning & IA</strong>.
+              <div class="hero-title">Full-Stack &amp; Software Developer (Web &amp; Mobile)</div>
+              <p class="hero-bio">
+                Estudiante de Ingeniería de Sistemas (6to semestre) enfocado en arquitectura de software, aplicaciones web de alto rendimiento, apps móviles multiplataforma (React Native / Flutter) y bases de datos relacionales. En formación continua en <strong>Data Science, Machine Learning &amp; IA</strong>.
               </p>
 
               <ul class="hero-meta-list">
                 <li><strong>UBICACIÓN:</strong> Venezuela (Caracas / Guarenas)</li>
-                <li><strong>ESTUDIOS:</strong> Ingeniería de Sistemas (2023 - Actualidad)</li>
-                <li><strong>ECOSISTEMA:</strong> Full-Stack • Mobile (React Native / Flutter) • Data Science</li>
+                <li><strong>ESTUDIOS:</strong> Ingeniería de Sistemas (2023 – Actualidad)</li>
+                <li><strong>ECOSISTEMA:</strong> Web Full-Stack • Mobile (React Native / Flutter) • APIs &amp; SQL</li>
                 <li><strong>IDIOMAS:</strong> Español (Nativo) • Inglés Técnico (B1)</li>
               </ul>
             </div>
 
             <div class="hero-actions">
-              <button class="hud-btn hud-btn-primary" id="initiateScanBtn" data-i18n="trackerBtnThwip">
-                🕸️ SENTIDO ARÁCNIDO
+              <button type="button" class="hud-btn hud-btn-primary" onclick="goToModule('module-projects')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+                Ver Proyectos
               </button>
-              <button class="hud-btn hud-btn-outline" onclick="goToModule('module-projects')" data-i18n="btnProjects">
-                📂 VER PROYECTOS
-              </button>
-              <button class="hud-btn hud-btn-outline" onclick="goToModule('module-comms')" data-i18n="btnContact">
-                📡 CANAL SEGURO
+              <a class="hud-btn hud-btn-outline" href="assets/CV-Juan-Laya.pdf" download="CV-Juan-Laya.pdf">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>
+                Descargar CV (PDF)
+              </a>
+              <button type="button" class="hud-btn hud-btn-outline" onclick="goToModule('module-comms')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                Contacto
               </button>
             </div>
           </div>
 
-          <!-- Central Spidey Tracker Console (Inspirado en spideytracker.net) -->
+          <!-- Central Spidey Tracker Console -->
           <div class="spidey-tracker-container">
-            
+
             <div class="tracker-top-header">
-              <div class="spidey-pixel-badge" onclick="goToModule('module-projects')" title="Ver todos los proyectos">
+              <button type="button" class="spidey-pixel-badge" onclick="goToModule('module-projects')" title="Ver todos los proyectos">
                 <span class="badge-dot-text">PROYECTOS</span>
-                <div class="badge-center-spidey">
-                  <div class="spidey-mask-eye left"></div>
-                  <div class="spidey-mask-eye right"></div>
-                </div>
+                <span class="badge-center-spidey" aria-hidden="true">
+                  <span class="spidey-mask-eye left"></span>
+                  <span class="spidey-mask-eye right"></span>
+                </span>
                 <span class="badge-dot-text">SPIDEY</span>
-              </div>
+              </button>
             </div>
 
             <div class="tracker-screen-frame">
@@ -139,12 +158,11 @@
             </div>
 
             <div class="tracker-intel-box">
-              <p class="tracker-welcome-text" data-i18n="trackerWelcome">
-                BIENVENIDO A PROYECTOS SPIDEY.<br />
-                INTERACTÚA CON EL RADAR PARA VER PROYECTOS Y SISTEMAS DE JUAN LAYA EN TIEMPO REAL.
+              <p class="tracker-welcome-text">
+                Pasa el cursor, enfoca con Tab o toca un pin para inspeccionar el stack y abrir su caso de estudio.
               </p>
-              
-              <div class="tracker-progress-dots">
+
+              <div class="tracker-progress-dots" aria-hidden="true">
                 <div class="t-dot"></div>
                 <div class="t-dot"></div>
                 <div class="t-dot"></div>
@@ -154,11 +172,13 @@
               </div>
 
               <div class="tracker-buttons-row">
-                <button class="spidey-pixel-btn" id="trackerThwipBtn" data-i18n="trackerBtnThwip">
-                  🕸️ SENTIDO ARÁCNIDO
+                <button type="button" class="spidey-pixel-btn" id="trackerThwipBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18.4 5.6"/></svg>
+                  Reescanear Radar
                 </button>
-                <button class="spidey-pixel-btn btn-red" onclick="goToModule('module-projects')" data-i18n="trackerBtnAll">
-                  📂 PROYECTOS (14)
+                <button type="button" class="spidey-pixel-btn btn-red" onclick="goToModule('module-projects')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+                  Proyectos (14)
                 </button>
               </div>
             </div>
@@ -167,54 +187,54 @@
 
           <!-- Telemetry Side Matrix -->
           <div class="telemetry-column">
-            
-            <div class="telemetry-box" onclick="goToModule('module-projects')" style="cursor: pointer;">
+
+            <button type="button" class="telemetry-box" onclick="goToModule('module-projects')">
               <div class="t-box-header">
-                <span data-i18n="cardDeployments">DESPLIEGUES ACTIVOS</span>
+                <span>DESPLIEGUES &amp; REPOS</span>
                 <span class="telemetry-live-dot"></span>
               </div>
               <div class="t-box-val">14 <span>MÓDULOS</span></div>
-              <div class="t-box-sub" data-i18n="cardDeploymentsSub">Web, Móvil, Bases de Datos & Bots</div>
+              <div class="t-box-sub">Web, Móvil, Bases de Datos &amp; Automatización</div>
               <div class="hud-mini-bar">
-                <div class="hud-mini-bar-fill" style="width: 95%; background: linear-gradient(90deg, #ff1744, #00d2ff);"></div>
+                <div class="hud-mini-bar-fill" style="width: 100%; background: linear-gradient(90deg, #ff1744, #00d2ff);"></div>
               </div>
-            </div>
+            </button>
 
-            <div class="telemetry-box" onclick="goToModule('module-arsenal')" style="cursor: pointer;">
+            <button type="button" class="telemetry-box" onclick="goToModule('module-projects')">
               <div class="t-box-header">
-                <span data-i18n="cardDataScience">CIENCIA DE DATOS & IA</span>
+                <span>CASOS DE ESTUDIO</span>
                 <span class="telemetry-live-dot amber"></span>
               </div>
-              <div class="t-box-val">LAB <span>ACTIVO</span></div>
-              <div class="t-box-sub" data-i18n="cardDataScienceDesc">Python • Pandas • NumPy • SQL Relacional</div>
+              <div class="t-box-val">4 <span>DESTACADOS</span></div>
+              <div class="t-box-sub">Problema, diagrama de arquitectura, decisiones e impacto</div>
               <div class="hud-mini-bar">
-                <div class="hud-mini-bar-fill" style="width: 88%; background: var(--hud-amber);"></div>
+                <div class="hud-mini-bar-fill" style="width: 100%; background: var(--hud-amber);"></div>
               </div>
-            </div>
+            </button>
 
-            <div class="telemetry-box" onclick="goToModule('module-diagnostics')" style="cursor: pointer;">
+            <button type="button" class="telemetry-box" onclick="goToModule('module-arsenal')">
               <div class="t-box-header">
-                <span data-i18n="cardScouts">EXPEDICIONES SCOUT</span>
+                <span>EVIDENCIA TÉCNICA</span>
                 <span class="telemetry-live-dot green"></span>
               </div>
-              <div class="t-box-val">LOGÍSTICA <span>GLOBAL</span></div>
-              <div class="t-box-sub" data-i18n="cardScoutsDesc">Dirección de equipos en eventos internacionales</div>
+              <div class="t-box-val">STACK <span>REAL</span></div>
+              <div class="t-box-sub">Producción • Proyectos reales • En aprendizaje</div>
               <div class="hud-mini-bar">
                 <div class="hud-mini-bar-fill" style="width: 100%; background: #10ac84;"></div>
               </div>
-            </div>
+            </button>
 
-            <div class="telemetry-box">
+            <button type="button" class="telemetry-box" onclick="goToModule('module-diagnostics')">
               <div class="t-box-header">
-                <span data-i18n="cardSuit">TRAJE SPIDEY_OS</span>
-                <span style="color: var(--hud-spidey-red); font-family: var(--font-hud-mono); font-weight: 700;">100%</span>
+                <span>LIDERAZGO SCOUT</span>
+                <span style="color: var(--hud-spidey-red); font-family: var(--font-hud-mono); font-weight: 700;">VERIFICADO</span>
               </div>
-              <div class="t-box-val">ESTADO <span>ÓPTIMO</span></div>
-              <div class="t-box-sub" data-i18n="cardSuitDesc">Detección de patrones & resolución rápida</div>
+              <div class="t-box-val">LOGÍSTICA <span>GLOBAL</span></div>
+              <div class="t-box-sub">Coordinación de equipos en eventos internacionales</div>
               <div class="hud-mini-bar">
                 <div class="hud-mini-bar-fill" style="width: 100%; background: var(--hud-spidey-red);"></div>
               </div>
-            </div>
+            </button>
 
           </div>
 
@@ -227,56 +247,54 @@
       <section id="module-projects" class="hud-module">
         <div class="projects-header-bar">
           <div>
-            <h2 class="hud-card-title" style="font-size: 1.5rem;">
-              <span data-i18n="projectsTitle">REGISTRO DE PROYECTOS // MISIÓN ACTIVA</span>
+            <h2 class="hud-card-title" style="font-size: 1.45rem;">
+              REGISTRO DE PROYECTOS // MISIÓN ACTIVA
             </h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-hud-mono);" data-i18n="projectsDesc">
-              // 14 Módulos de software analizados e inspeccionados directamente desde la raíz del sistema.
+            <p style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-hud-mono);">
+              // 14 proyectos organizados por categoría. Los 4 destacados incluyen Caso de Estudio y diagrama de arquitectura.
             </p>
           </div>
 
           <!-- Categorías de Filtrado -->
           <div class="projects-filter-group">
-            <button class="filter-chip active" data-category="all" data-i18n="filterAll">[ TODOS (14) ]</button>
-            <button class="filter-chip" data-category="web" data-i18n="filterWeb">[ WEB & FULL-STACK ]</button>
-            <button class="filter-chip" data-category="mobile" data-i18n="filterMobile">[ MÓVIL (REACT NATIVE / FLUTTER) ]</button>
-            <button class="filter-chip" data-category="backend" data-i18n="filterBackend">[ BACKEND & APIS ]</button>
-            <button class="filter-chip" data-category="data" data-i18n="filterData">[ DATA & AUTOMATIZACIÓN ]</button>
+            <button type="button" class="filter-chip active" data-category="all">Todos (14)</button>
+            <button type="button" class="filter-chip" data-category="web">Web &amp; Full-Stack</button>
+            <button type="button" class="filter-chip" data-category="mobile">Móvil</button>
+            <button type="button" class="filter-chip" data-category="backend">Backend &amp; APIs</button>
+            <button type="button" class="filter-chip" data-category="data">Data &amp; APIs</button>
           </div>
         </div>
 
-        <!-- Grid de Proyectos -->
-        <div class="projects-grid" id="projectsGrid">
-          <!-- Renderizado dinámico desde projects-data.js -->
+        <div id="projectSearchBanner" class="project-search-banner" role="status">
+          <span id="projectSearchText"></span>
+          <button type="button" class="evidence-project-link" id="clearProjectSearchBtn">Limpiar filtro</button>
         </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
       </section>
 
       <!-- ==========================================================================
-           MODULE 3: ARSENAL (SKILLS & TECH MATRIX)
+           MODULE 3: ARSENAL (EVIDENCE TIERS)
            ========================================================================== -->
       <section id="module-arsenal" class="hud-module">
         <div style="margin-bottom: 1.5rem;">
-          <h2 class="hud-card-title" style="font-size: 1.5rem;">
-            <span data-i18n="arsenalTitle">ARSENAL TÉCNICO // CAPACIDADES DE COMBATE DIGITAL</span>
+          <h2 class="hud-card-title" style="font-size: 1.45rem;">
+            ARSENAL TÉCNICO // EVIDENCIA POR PROYECTO
           </h2>
-          <p style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-hud-mono);" data-i18n="arsenalDesc">
-            // Lenguajes, frameworks, bases de datos y herramientas dominadas con métricas de carga operativa.
+          <p style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-hud-mono);">
+            // Clasificado por nivel de experiencia real (Producción, Proyectos reales, En aprendizaje) con enlace directo a cada proyecto.
           </p>
         </div>
 
-        <div class="arsenal-grid" id="arsenalGrid">
-          <!-- Renderizado dinámico desde projects-data.js -->
-        </div>
+        <div class="arsenal-grid" id="arsenalGrid"></div>
       </section>
 
       <!-- ==========================================================================
-           MODULE 4: DIAGNOSTICS & TELEMETRY (TRAYECTORIA Y LOGROS)
+           MODULE 4: DIAGNOSTICS (TRAYECTORIA Y LOGROS)
            ========================================================================== -->
       <section id="module-diagnostics" class="hud-module">
-        
         <div class="diagnostics-layout">
-          
-          <!-- Banner con la frase del CV -->
+
           <div class="hud-card quote-hud-banner">
             <blockquote>
               "No te conformes con el qué, sino que logra saber el porqué y el cómo."
@@ -284,45 +302,43 @@
             <div class="quote-author">// ROBERT BADEN-POWELL</div>
           </div>
 
-          <!-- Trayectoria y Educación -->
           <div class="hud-card">
             <div class="hud-card-header">
-              <h3 class="hud-card-title" data-i18n="diagEducationTitle">FORMACIÓN ACADÉMICA</h3>
+              <h3 class="hud-card-title">FORMACIÓN ACADÉMICA</h3>
               <span class="hud-sys-tag">REGISTRO_ACADÉMICO</span>
             </div>
 
             <div class="timeline-feed">
               <div class="timeline-item">
-                <div class="timeline-date" data-i18n="diagEduPeriod">2023 - EN CURSO (6TO SEMESTRE)</div>
-                <h4 class="timeline-title" data-i18n="diagEduCareer">Ingeniería de Sistemas</h4>
-                <p class="timeline-body" data-i18n="diagEduDesc">
-                  Formación integral en algoritmos y estructuras de datos, diseño de sistemas, ingeniería de software, arquitectura de bases de datos relacionales y gestión de proyectos de ingeniería.
+                <div class="timeline-date">2023 – EN CURSO (6TO SEMESTRE)</div>
+                <h4 class="timeline-title">Ingeniería de Sistemas</h4>
+                <p class="timeline-body">
+                  Formación en algoritmos y estructuras de datos, diseño de sistemas, ingeniería de software, arquitectura de bases de datos relacionales y gestión de proyectos.
                 </p>
               </div>
 
               <div class="timeline-item">
-                <div class="timeline-date">ESPECIALIZACIÓN CONTINUA & AUTODIDACTA</div>
-                <h4 class="timeline-title" data-i18n="diagDataGoalsTitle">Data Science, Machine Learning & IA</h4>
-                <p class="timeline-body" data-i18n="diagDataGoalsDesc">
-                  Análisis exploratorio de datos, pipelines con Python (Pandas, NumPy), bases de datos PostgreSQL/SQL y modelado de datos para toma de decisiones inteligentes.
+                <div class="timeline-date">ESPECIALIZACIÓN CONTINUA</div>
+                <h4 class="timeline-title">Data Science, Machine Learning &amp; IA</h4>
+                <p class="timeline-body">
+                  Análisis exploratorio de datos, pipelines con Python (Pandas, NumPy), PostgreSQL/SQL y modelado de datos aplicado a soluciones reales.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Logros y Liderazgo -->
           <div class="hud-card">
             <div class="hud-card-header">
-              <h3 class="hud-card-title" data-i18n="diagScoutTitle">TRAYECTORIA SCOUT & LIDERAZGO</h3>
+              <h3 class="hud-card-title">TRAYECTORIA SCOUT &amp; LIDERAZGO</h3>
               <span class="hud-sys-tag">RESULTADOS_VERIFICADOS</span>
             </div>
 
             <div class="timeline-feed">
               <div class="timeline-item">
-                <div class="timeline-date">LIDERAZGO ORGANIZACIONAL (SCOUT)</div>
+                <div class="timeline-date">LIDERAZGO ORGANIZACIONAL</div>
                 <h4 class="timeline-title">Coordinación en Eventos Internacionales</h4>
-                <p class="timeline-body" data-i18n="diagScoutDesc">
-                  Dirección y coordinación logística de equipos de trabajo para eventos de gran escala, asegurando eficiencia crítica en la administración de recursos y cumplimiento de plazos bajo alta presión.
+                <p class="timeline-body">
+                  Dirección y coordinación logística de equipos de trabajo para eventos de gran escala, asegurando gestión de recursos y cumplimiento de plazos bajo presión.
                 </p>
               </div>
 
@@ -330,7 +346,7 @@
                 <div class="timeline-date">OPTIMIZACIÓN DE SISTEMAS</div>
                 <h4 class="timeline-title">Tuning de Software y Hardware</h4>
                 <p class="timeline-body">
-                  Auditorías, actualizaciones y optimizaciones avanzadas de hardware y software, incrementando sensiblemente la vida útil y el rendimiento operativo en entornos de alta exigencia.
+                  Auditorías, actualizaciones y optimizaciones de hardware y software orientadas a extender la vida útil y el rendimiento operativo.
                 </p>
               </div>
             </div>
@@ -340,92 +356,116 @@
       </section>
 
       <!-- ==========================================================================
-           MODULE 5: SECURE CHANNEL // COMMS (CONTACTO)
+           MODULE 5: CONTACT / COMMS
            ========================================================================== -->
       <section id="module-comms" class="hud-module">
         <div style="margin-bottom: 1.5rem;">
-          <h2 class="hud-card-title" style="font-size: 1.5rem;">
-            <span data-i18n="commsTitle">CANAL DE COMUNICACIÓN ENCRIPTADO // ACCESO DIRECTO</span>
+          <h2 class="hud-card-title" style="font-size: 1.45rem;">
+            CANAL DE CONTACTO // ACCESO DIRECTO
           </h2>
-          <p style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-hud-mono);" data-i18n="commsDesc">
-            // Envía un mensaje directo cifrado con AES-256 a Juan Laya o conéctate vía WhatsApp/LinkedIn.
+          <p style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-hud-mono);">
+            // Escríbeme directamente mediante el formulario, copia mi correo o conéctate por WhatsApp, LinkedIn o GitHub.
           </p>
         </div>
 
         <div class="comms-layout">
-          
-          <!-- Terminal Form -->
+
+          <!-- Formulario configurable (Formspree / Web3Forms) -->
           <div class="terminal-card">
             <div class="terminal-header">
-              <div class="terminal-dots">
+              <div class="terminal-dots" aria-hidden="true">
                 <div class="terminal-dot"></div>
                 <div class="terminal-dot"></div>
                 <div class="terminal-dot"></div>
               </div>
-              <span>SPIDER_LINK // AES-256 ENCRYPTION</span>
+              <span>CONTACTO_DIRECTO // ENVÍO WEB</span>
             </div>
 
-            <form id="secureChannelForm" class="terminal-form">
+            <!-- Configura data-endpoint con tu URL de Formspree o Web3Forms (ej: https://formspree.io/f/XXXXXXXX) -->
+            <form id="secureChannelForm" class="terminal-form" data-endpoint="">
               <div class="terminal-input-group">
-                <label class="terminal-label" for="commName" data-i18n="formNameLabel">&gt; SEÑAL_TX [ IDENTIFICADOR / NOMBRE ]:</label>
-                <input class="terminal-input" type="text" id="commName" placeholder="Tu nombre o empresa..." data-i18n-placeholder="formNamePlaceholder" required />
+                <label class="terminal-label" for="commName">&gt; NOMBRE / EMPRESA:</label>
+                <input class="terminal-input" type="text" id="commName" name="name" placeholder="Tu nombre o empresa..." required />
               </div>
 
               <div class="terminal-input-group">
-                <label class="terminal-label" for="commEmail" data-i18n="formEmailLabel">&gt; ENLACE_COM [ CORREO DE RETORNO ]:</label>
-                <input class="terminal-input" type="email" id="commEmail" placeholder="tu_correo@ejemplo.com..." data-i18n-placeholder="formEmailPlaceholder" required />
+                <label class="terminal-label" for="commEmail">&gt; CORREO DE RETORNO:</label>
+                <input class="terminal-input" type="email" id="commEmail" name="email" placeholder="tu_correo@ejemplo.com" required />
               </div>
 
               <div class="terminal-input-group">
-                <label class="terminal-label" for="commMessage" data-i18n="formMsgLabel">&gt; CARGA_TRANSMISIÓN [ MENSAJE ]:</label>
-                <textarea class="terminal-textarea" id="commMessage" placeholder="Escribe tu propuesta, consulta o mensaje aquí..." data-i18n-placeholder="formMsgPlaceholder" required></textarea>
+                <label class="terminal-label" for="commMessage">&gt; MENSAJE:</label>
+                <textarea class="terminal-textarea" id="commMessage" name="message" placeholder="Cuéntame sobre la vacante, proyecto o consulta..." required></textarea>
               </div>
 
               <div class="terminal-loader-bar" id="terminalLoader">
                 <div class="terminal-loader-progress" id="terminalProgressBar"></div>
               </div>
 
-              <div class="transmission-status" id="transmissionStatus">
-                <span class="telemetry-live-dot"></span> CANAL LISTO PARA TRANSMISIÓN
+              <div class="transmission-status" id="transmissionStatus" role="status" aria-live="polite">
+                <span class="telemetry-live-dot"></span> Formulario listo para enviar.
               </div>
 
-              <button type="submit" class="hud-btn hud-btn-primary" style="align-self: flex-start;" data-i18n="btnTransmit">
-                🕸️ TRANSMITIR MENSAJE ↗
-              </button>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <button type="submit" class="hud-btn hud-btn-primary" id="commSubmitBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+                  Enviar mensaje
+                </button>
+                <a class="hud-btn hud-btn-outline" href="assets/CV-Juan-Laya.pdf" download="CV-Juan-Laya.pdf">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>
+                  Descargar CV (PDF)
+                </a>
+              </div>
             </form>
           </div>
 
           <!-- Canales Directos -->
           <div class="comms-channels-list">
-            
+
+            <div class="comm-channel-row">
+              <a href="mailto:juanluislaya@gmail.com" class="comm-channel-link">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </div>
+                <div class="channel-info">
+                  <h4>EMAIL DIRECTO</h4>
+                  <p>juanluislaya@gmail.com</p>
+                </div>
+              </a>
+              <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copiar correo juanluislaya@gmail.com">
+                <span id="copyEmailIcon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                </span>
+                <span id="copyEmailLabel">Copiar correo</span>
+              </button>
+            </div>
+
             <a href="https://wa.me/584242312383" target="_blank" rel="noopener noreferrer" class="comm-channel-link">
-              <div class="channel-icon">💬</div>
+              <div class="channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+              </div>
               <div class="channel-info">
-                <h4 data-i18n="btnWhatsApp">CHAT DIRECTO (WHATSAPP)</h4>
+                <h4>WHATSAPP</h4>
                 <p>+58 424-231-2383</p>
               </div>
             </a>
 
-            <a href="mailto:juanluislaya@gmail.com" class="comm-channel-link">
-              <div class="channel-icon">✉️</div>
-              <div class="channel-info">
-                <h4>EMAIL DIRECTO</h4>
-                <p>juanluislaya@gmail.com</p>
-              </div>
-            </a>
-
             <a href="https://www.linkedin.com/in/juan-laya-rojas-0b879a387/" target="_blank" rel="noopener noreferrer" class="comm-channel-link">
-              <div class="channel-icon">💼</div>
+              <div class="channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 8v.01M12 17v-6m0 2c0-1.7 1.3-2.5 2.5-2.5S17 11.3 17 13v4"/></svg>
+              </div>
               <div class="channel-info">
-                <h4 data-i18n="btnLinkedIn">PERFIL LINKEDIN</h4>
+                <h4>LINKEDIN</h4>
                 <p>/in/juan-laya-rojas</p>
               </div>
             </a>
 
             <a href="https://github.com/lya0509" target="_blank" rel="noopener noreferrer" class="comm-channel-link">
-              <div class="channel-icon">🐙</div>
+              <div class="channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              </div>
               <div class="channel-info">
-                <h4 data-i18n="btnGitHubProfile">PERFIL GITHUB</h4>
+                <h4>GITHUB</h4>
                 <p>github.com/lya0509</p>
               </div>
             </a>
@@ -438,43 +478,68 @@
     </main>
 
     <!-- ==========================================================================
-         MODAL INSPECTOR FOR PROJECTS (DEEP DIVE DIALOG)
+         CASE STUDY DRAWER / MODAL INSPECTOR
          ========================================================================== -->
     <div class="hud-modal-overlay" id="projectModalOverlay">
-      <div class="hud-modal-dialog" role="dialog" aria-modal="true">
-        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar modal">✕</button>
+      <div class="hud-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar detalle del proyecto">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
 
-        <div style="margin-bottom: 1.25rem;">
-          <div id="modalProjectCategory" style="font-family: var(--font-hud-mono); font-size: 0.72rem; color: var(--hud-cyan); letter-spacing: 1.5px; margin-bottom: 0.3rem;"></div>
-          <h2 id="modalProjectTitle" style="font-family: var(--font-hud-header); font-size: 1.7rem; color: #ffffff; margin-bottom: 0.2rem;"></h2>
+        <div style="margin-bottom: 1.25rem; padding-right: 3rem;">
+          <div id="modalProjectCategory" style="font-family: var(--font-hud-mono); font-size: 0.72rem; color: var(--hud-cyan); letter-spacing: 1px; margin-bottom: 0.3rem;"></div>
+          <h2 id="modalProjectTitle" style="font-family: var(--font-hud-header); font-size: 1.55rem; color: #ffffff; margin-bottom: 0.2rem;"></h2>
           <div id="modalProjectSubtitle" style="color: var(--hud-cyan); font-weight: 600; font-size: 0.95rem;"></div>
         </div>
 
-        <div style="margin-bottom: 1.25rem;">
-          <h4 style="font-family: var(--font-hud-header); font-size: 0.85rem; color: var(--hud-cyan); margin-bottom: 0.4rem; letter-spacing: 1px;">// DESCRIPCIÓN DEL SISTEMA</h4>
-          <p id="modalProjectSummary" style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;"></p>
+        <div id="modalCaseStudyContainer" style="display: none;">
+          <div class="case-study-section">
+            <h4 class="case-study-heading">// Problema</h4>
+            <p id="modalProblemText" class="case-study-block"></p>
+          </div>
+
+          <div class="case-study-section">
+            <h4 class="case-study-heading">// Arquitectura del sistema</h4>
+            <div id="modalArchSvgWrap" class="arch-svg-wrap"></div>
+          </div>
+
+          <div class="case-study-grid">
+            <div>
+              <h4 class="case-study-heading">// Decisiones técnicas</h4>
+              <ul id="modalDecisionsList" class="case-study-list"></ul>
+            </div>
+            <div>
+              <h4 class="case-study-heading">// Impacto</h4>
+              <ul id="modalImpactList" class="case-study-list"></ul>
+            </div>
+          </div>
         </div>
 
-        <div style="margin-bottom: 1.25rem;">
-          <h4 style="font-family: var(--font-hud-header); font-size: 0.85rem; color: var(--hud-cyan); margin-bottom: 0.5rem; letter-spacing: 1px;">// CAPACIDADES CLAVE & CARACTERÍSTICAS</h4>
-          <ul id="modalProjectHighlights" style="list-style: none; padding-left: 0;"></ul>
+        <div id="modalStandardContainer">
+          <div class="case-study-section">
+            <h4 class="case-study-heading">// Descripción del sistema</h4>
+            <p id="modalProjectSummary" style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;"></p>
+          </div>
+
+          <div class="case-study-section">
+            <h4 class="case-study-heading">// Capacidades clave</h4>
+            <ul id="modalProjectHighlights" class="case-study-list"></ul>
+          </div>
+
+          <div class="case-study-section">
+            <h4 class="case-study-heading">// Arquitectura</h4>
+            <div id="modalProjectArch" class="case-study-block" style="font-family: var(--font-hud-mono); font-size: 0.82rem;"></div>
+          </div>
         </div>
 
-        <div style="margin-bottom: 1.25rem;">
-          <h4 style="font-family: var(--font-hud-header); font-size: 0.85rem; color: var(--hud-cyan); margin-bottom: 0.5rem; letter-spacing: 1px;">// ESPECIFICACIÓN DE ARQUITECTURA</h4>
-          <div id="modalProjectArch" style="font-family: var(--font-hud-mono); font-size: 0.82rem; color: #b0d8e8; background: rgba(0,0,0,0.4); padding: 0.8rem 1rem; border-left: 2px solid var(--hud-spidey-red);"></div>
-        </div>
-
-        <div style="margin-bottom: 1.5rem;">
-          <h4 style="font-family: var(--font-hud-header); font-size: 0.85rem; color: var(--hud-cyan); margin-bottom: 0.5rem; letter-spacing: 1px;">// TECH STACK</h4>
+        <div class="case-study-section">
+          <h4 class="case-study-heading">// Tech Stack</h4>
           <div id="modalProjectTech" class="project-tech-pills"></div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--hud-cyan-dim); padding-top: 1rem;">
-          <span id="modalProjectPath" style="font-family: var(--font-hud-mono); font-size: 0.72rem; color: var(--text-dim);"></span>
-          <a id="modalGithubBtn" href="https://github.com/lya0509" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-outline" style="font-size: 0.75rem; padding: 0.4rem 1rem;">
-            REPOSITORIO GITHUB ↗
-          </a>
+        <div class="modal-footer-row">
+          <span id="modalProjectEnv" style="font-family: var(--font-hud-mono); font-size: 0.74rem; color: var(--text-muted);"></span>
+          <div id="modalRepoStatusArea"></div>
         </div>
       </div>
     </div>
@@ -484,13 +549,14 @@
          ========================================================================== -->
     <footer class="hud-footer">
       <div>
-        <span>© 2026 JUAN LAYA // SPIDER_OS // ALL RIGHTS RESERVED</span>
+        <span>© 2026 JUAN LAYA // SPIDEY_OS</span>
       </div>
 
       <div class="footer-protocols">
-        <span onclick="goToModule('module-core')">NEURAL_WEB</span>
-        <span onclick="goToModule('module-arsenal')">ENCRYPTION</span>
-        <span onclick="goToModule('module-comms')">COMMS</span>
+        <button type="button" class="footer-link-btn" onclick="goToModule('module-core')">INICIO</button>
+        <button type="button" class="footer-link-btn" onclick="goToModule('module-projects')">PROYECTOS</button>
+        <button type="button" class="footer-link-btn" onclick="goToModule('module-arsenal')">ARSENAL</button>
+        <button type="button" class="footer-link-btn" onclick="goToModule('module-comms')">CONTACTO</button>
       </div>
 
       <div class="footer-sys-id">
@@ -501,11 +567,12 @@
   </div>
 
   <!-- Scripts -->
+  <script src="js/icons.js"></script>
   <script src="js/projects-data.js"></script>
-  <script src="js/i18n.js"></script>
   <script src="js/audio-engine.js"></script>
   <script src="js/spider-network.js"></script>
   <script src="js/spidey-tracker.js"></script>
+  <script src="js/command-palette.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

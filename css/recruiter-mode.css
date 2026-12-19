@@ -1,0 +1,238 @@
+/* ==========================================================================
+   RECRUITER VIEW (body.recruiter-mode)
+   High-contrast, low-motion, scannable executive mode for fast review.
+   ========================================================================== */
+
+body.recruiter-mode {
+  --bg-deep: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --hud-cyan: #0f4c81;
+  --hud-cyan-glow: transparent;
+  --hud-cyan-dim: rgba(15, 76, 129, 0.08);
+  --hud-cyan-border: #cbd5e1;
+  --hud-border: #cbd5e1;
+  --hud-spidey-red: #b91c1c;
+  --hud-spidey-red-glow: transparent;
+  --hud-blue-neon: #1d4ed8;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  background-color: #f4f6f9;
+  color: #0f172a;
+}
+
+body.recruiter-mode #spiderBgCanvas,
+body.recruiter-mode::before,
+body.recruiter-mode::after {
+  display: none !important;
+}
+
+body.recruiter-mode * {
+  animation: none !important;
+  transition-duration: 0.12s !important;
+}
+
+body.recruiter-mode .hud-header {
+  background: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+body.recruiter-mode .brand-logo,
+body.recruiter-mode .hero-name,
+body.recruiter-mode .project-title,
+body.recruiter-mode .skill-name,
+body.recruiter-mode .t-box-val,
+body.recruiter-mode .timeline-title,
+body.recruiter-mode .channel-info h4,
+body.recruiter-mode .quote-hud-banner blockquote {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+body.recruiter-mode .brand-emblem {
+  background: #fef2f2;
+  border-color: #b91c1c;
+  color: #b91c1c;
+  box-shadow: none;
+}
+
+body.recruiter-mode .nav-tab {
+  color: #475569;
+}
+
+body.recruiter-mode .nav-tab:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+  box-shadow: none;
+}
+
+body.recruiter-mode .nav-tab.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body.recruiter-mode .hud-card,
+body.recruiter-mode .telemetry-box,
+body.recruiter-mode .terminal-card,
+body.recruiter-mode .comm-channel-link {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+body.recruiter-mode .hud-card::before,
+body.recruiter-mode .hud-card::after {
+  display: none;
+}
+
+body.recruiter-mode .hud-card:hover,
+body.recruiter-mode .telemetry-box:hover,
+body.recruiter-mode .comm-channel-link:hover {
+  border-color: #0f4c81;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transform: none;
+}
+
+body.recruiter-mode .core-layout {
+  grid-template-columns: 1.55fr 1fr;
+}
+
+body.recruiter-mode .spidey-tracker-container {
+  display: none;
+}
+
+body.recruiter-mode .hero-meta-list,
+body.recruiter-mode .skill-row,
+body.recruiter-mode .case-study-block,
+body.recruiter-mode .arch-svg-wrap {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+body.recruiter-mode .hud-btn-primary {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body.recruiter-mode .hud-btn-primary:hover {
+  background: #991b1b;
+  border-color: #991b1b;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body.recruiter-mode .hud-btn-outline,
+body.recruiter-mode .audio-btn,
+body.recruiter-mode .fullscreen-btn,
+body.recruiter-mode .mode-toggle-btn,
+body.recruiter-mode .cmd-trigger-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+body.recruiter-mode .mode-toggle-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+body.recruiter-mode .tech-pill,
+body.recruiter-mode .evidence-project-link {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e3a8a;
+}
+
+body.recruiter-mode .project-status-pill {
+  background: #ecfeff;
+  border-color: #a5f3fc;
+  color: #155e75;
+}
+
+body.recruiter-mode .project-status-pill.orange {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
+body.recruiter-mode .filter-chip {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+body.recruiter-mode .filter-chip.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body.recruiter-mode .hud-modal-overlay {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+body.recruiter-mode .hud-modal-dialog {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+}
+
+body.recruiter-mode .hud-modal-dialog h2,
+body.recruiter-mode .hud-modal-dialog h4,
+body.recruiter-mode .hud-modal-dialog li {
+  color: #0f172a !important;
+}
+
+body.recruiter-mode .terminal-input,
+body.recruiter-mode .terminal-textarea {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+body.recruiter-mode .hud-footer {
+  background: #ffffff;
+  border-top-color: #cbd5e1;
+  color: #475569;
+}
+
+body.recruiter-mode .cmd-palette-dialog {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+}
+
+body.recruiter-mode .cmd-palette-input {
+  color: #0f172a;
+}
+
+body.recruiter-mode .cmd-palette-item {
+  color: #1e293b;
+}
+
+body.recruiter-mode .cmd-palette-item.selected,
+body.recruiter-mode .cmd-palette-item:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+body.recruiter-mode .arch-svg-wrap text {
+  fill: #0f172a;
+}
+
+body.recruiter-mode .arch-svg-wrap rect {
+  fill: #ffffff;
+  stroke: #0f4c81;
+}
