@@ -89,6 +89,9 @@ function initNavigation() {
     if (activeTab && activeModule) {
       activeTab.classList.add("active");
       activeModule.classList.add("active");
+      if (window.matchMedia("(max-width: 900px)").matches && typeof activeTab.scrollIntoView === "function") {
+        activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
       if (window.hudAudio) window.hudAudio.playTabSwitch();
     }
   }

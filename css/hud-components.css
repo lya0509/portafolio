@@ -1108,6 +1108,24 @@ button.telemetry-box {
 }
 
 /* Responsive Grid Adjustments */
+@media (max-width: 1180px) {
+  .hud-header {
+    gap: 0.6rem;
+    padding-inline: 1rem;
+  }
+  .hud-nav {
+    gap: 0.2rem;
+  }
+  .nav-tab {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+  .hud-utilities {
+    gap: 0.4rem;
+  }
+}
+
 @media (max-width: 1080px) {
   .core-layout {
     grid-template-columns: 1fr;
