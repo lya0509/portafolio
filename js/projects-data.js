@@ -339,26 +339,26 @@ const PROJECTS_DATA = [
   },
   {
     id: "inventario-app-py",
-    title: "Inventario & Control de Stock",
-    subtitle: "Gestor de Almacén & Base de Datos SQLite",
+    title: "Inventario en la Nube",
+    subtitle: "Gestor de Inventario con Flet, Supabase & Tasas BCV",
     category: "backend",
     categoryLabel: "BACKEND & DATA",
-    status: "STABLE",
+    status: "ACTIVE",
     statusColor: "cyan",
-    environment: "Cliente privado",
-    repoStatus: "private",
-    techStack: ["Python", "SQLite3", "Data Tables", "Desktop GUI"],
-    summary: "Sistema para el control estricto de entradas, salidas, alertas de stock mínimo y reportes valorados de inventario.",
+    environment: "Open Source",
+    repoStatus: "public",
+    techStack: ["Python", "Flet", "Supabase", "Requests", "BCV API"],
+    summary: "Aplicación de gestión de inventario con interfaz gráfica en Flet, persistencia en Supabase y consulta en tiempo real de tasas de cambio Dólar y Euro BCV.",
     highlights: [
-      "Base de datos SQLite local optimizada con transacciones seguras.",
-      "Alertas automáticas de existencias críticas y sugerencias de reabastecimiento.",
-      "Búsqueda instantánea con filtros por categoría, código y proveedor.",
-      "Exportación de balances de inventario y kardex de productos."
+      "Interfaz gráfica multiplataforma construida con Flet en Python.",
+      "Control de stock, precio en USD ($) y categorías (Limpieza, Consumo/Alimentos).",
+      "Persistencia en la nube mediante Supabase.",
+      "Consulta automática de tasas Dólar BCV y Euro BCV con requests."
     ],
     architecture: {
-      frontend: "Python GUI Architecture",
-      backend: "SQLite3 Relational Storage",
-      modules: ["Kardex Engine", "Alert Matrix", "Catalog Management"]
+      frontend: "Python + Flet GUI",
+      backend: "Supabase Cloud Database & BCV Rate Fetcher",
+      modules: ["Catálogo", "Control de Stock", "Tasas BCV"]
     },
     github: "https://github.com/lya0509/Inventario_nube"
   },
@@ -546,7 +546,7 @@ const ARSENAL_DATA = {
         tier: "Producción",
         tierKey: "production",
         desc: "Transacciones locales/remotas, inventarios, facturación y reportes contables.",
-        projects: ["app-maria-contable", "inventario-app-py", "scouts-web-portal"]
+        projects: ["app-maria-contable", "scouts-web-portal"]
       },
       {
         name: "Firebase Cloud Firestore",
