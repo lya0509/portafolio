@@ -63,11 +63,11 @@
       <!-- Navigation Tabs -->
       <div class="hud-nav-wrap">
         <nav class="hud-nav" aria-label="Navegación del Sistema">
-          <button type="button" class="nav-tab active" data-target="module-core">INICIO</button>
-          <button type="button" class="nav-tab" data-target="module-projects">PROYECTOS</button>
-          <button type="button" class="nav-tab" data-target="module-arsenal">ARSENAL</button>
-          <button type="button" class="nav-tab" data-target="module-diagnostics">DIAGNÓSTICO</button>
-          <button type="button" class="nav-tab" data-target="module-comms">CONTACTO</button>
+          <button type="button" class="nav-tab active" data-target="module-core" data-i18n="navCore">INICIO</button>
+          <button type="button" class="nav-tab" data-target="module-projects" data-i18n="navProjects">PROYECTOS</button>
+          <button type="button" class="nav-tab" data-target="module-arsenal" data-i18n="navArsenal">ARSENAL</button>
+          <button type="button" class="nav-tab" data-target="module-diagnostics" data-i18n="navDiagnostics">DIAGNÓSTICO</button>
+          <button type="button" class="nav-tab" data-target="module-comms" data-i18n="navComms">CONTACTO</button>
         </nav>
       </div>
 
@@ -81,6 +81,10 @@
         <button type="button" class="mode-toggle-btn" id="recruiterModeBtn" title="Alternar entre HUD Mode y Recruiter View" aria-pressed="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
           <span class="mode-toggle-label" id="recruiterModeLabel">Recruiter View</span>
+        </button>
+
+        <button type="button" class="mode-toggle-btn lang-toggle-btn" id="langToggleBtn" title="Switch language to English" aria-label="Switch language to English">
+          <span id="langLabel">EN</span>
         </button>
 
         <button type="button" class="cmd-trigger-btn" id="cmdPaletteBtn" title="Abrir paleta de comandos (Ctrl+K)" aria-label="Abrir paleta de comandos">
@@ -114,12 +118,12 @@
           <!-- Hero Identity Card -->
           <div class="hud-card hero-profile-card">
             <div>
-              <div class="profile-id-badge">
+              <div class="profile-id-badge" data-i18n="heroBadge">
                 ID_SIS: #06-ALPHA // DISPONIBLE PARA PROYECTOS Y EMPLEO
               </div>
               <h1 class="hero-name">JUAN LAYA</h1>
-              <div class="hero-title">Full-Stack &amp; Software Developer (Web &amp; Mobile)</div>
-              <p class="hero-bio">
+              <div class="hero-title" data-i18n="heroTitle">Full-Stack &amp; Software Developer (Web &amp; Mobile)</div>
+              <p class="hero-bio" data-i18n="heroBio">
                 Estudiante de Ingeniería de Sistemas (6to semestre) enfocado en arquitectura de software, aplicaciones web de alto rendimiento, apps móviles multiplataforma (React Native / Flutter) y bases de datos relacionales. En formación continua en <strong>Data Science, Machine Learning &amp; IA</strong>.
               </p>
 
@@ -138,7 +142,7 @@
               </button>
               <a class="hud-btn hud-btn-outline" href="assets/CV-Juan-Laya.pdf" download="CV-Juan-Laya.pdf">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>
-                Descargar CV (PDF)
+                <span data-i18n="btnCV">Descargar CV (PDF)</span>
               </a>
               <button type="button" class="hud-btn hud-btn-outline" onclick="goToModule('module-comms')">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -521,22 +525,27 @@
 
         <div id="modalCaseStudyContainer" style="display: none;">
           <div class="case-study-section">
-            <h4 class="case-study-heading">// Problema</h4>
+            <h4 class="case-study-heading" data-i18n="modalProblem">// Problema</h4>
             <p id="modalProblemText" class="case-study-block"></p>
           </div>
 
+          <div class="case-study-section" id="modalDemoSection" style="display: none;">
+            <h4 class="case-study-heading" data-i18n="modalDemo">// Evidencia interactiva</h4>
+            <div id="modalDemoContainer" class="cs-demo-box"></div>
+          </div>
+
           <div class="case-study-section">
-            <h4 class="case-study-heading">// Arquitectura del sistema</h4>
+            <h4 class="case-study-heading" data-i18n="modalArch">// Arquitectura del sistema</h4>
             <div id="modalArchSvgWrap" class="arch-svg-wrap"></div>
           </div>
 
           <div class="case-study-grid">
             <div>
-              <h4 class="case-study-heading">// Decisiones técnicas</h4>
+              <h4 class="case-study-heading" data-i18n="modalDecisions">// Decisiones técnicas</h4>
               <ul id="modalDecisionsList" class="case-study-list"></ul>
             </div>
             <div>
-              <h4 class="case-study-heading">// Impacto</h4>
+              <h4 class="case-study-heading" data-i18n="modalImpact">// Impacto</h4>
               <ul id="modalImpactList" class="case-study-list"></ul>
             </div>
           </div>
@@ -544,23 +553,23 @@
 
         <div id="modalStandardContainer">
           <div class="case-study-section">
-            <h4 class="case-study-heading">// Descripción del sistema</h4>
+            <h4 class="case-study-heading" data-i18n="modalSummary">// Descripción del sistema</h4>
             <p id="modalProjectSummary" style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;"></p>
           </div>
 
           <div class="case-study-section">
-            <h4 class="case-study-heading">// Capacidades clave</h4>
+            <h4 class="case-study-heading" data-i18n="modalHighlights">// Capacidades clave</h4>
             <ul id="modalProjectHighlights" class="case-study-list"></ul>
           </div>
 
           <div class="case-study-section">
-            <h4 class="case-study-heading">// Arquitectura</h4>
+            <h4 class="case-study-heading" data-i18n="modalArch">// Arquitectura</h4>
             <div id="modalProjectArch" class="case-study-block" style="font-family: var(--font-hud-mono); font-size: 0.82rem;"></div>
           </div>
         </div>
 
         <div class="case-study-section">
-          <h4 class="case-study-heading">// Tech Stack</h4>
+          <h4 class="case-study-heading" data-i18n="modalTech">// Tech Stack</h4>
           <div id="modalProjectTech" class="project-tech-pills"></div>
         </div>
 
@@ -580,10 +589,10 @@
       </div>
 
       <div class="footer-protocols">
-        <button type="button" class="footer-link-btn" onclick="goToModule('module-core')">INICIO</button>
-        <button type="button" class="footer-link-btn" onclick="goToModule('module-projects')">PROYECTOS</button>
-        <button type="button" class="footer-link-btn" onclick="goToModule('module-arsenal')">ARSENAL</button>
-        <button type="button" class="footer-link-btn" onclick="goToModule('module-comms')">CONTACTO</button>
+        <button type="button" class="footer-link-btn" onclick="goToModule('module-core')" data-i18n="navCore">INICIO</button>
+        <button type="button" class="footer-link-btn" onclick="goToModule('module-projects')" data-i18n="navProjects">PROYECTOS</button>
+        <button type="button" class="footer-link-btn" onclick="goToModule('module-arsenal')" data-i18n="navArsenal">ARSENAL</button>
+        <button type="button" class="footer-link-btn" onclick="goToModule('module-comms')" data-i18n="navComms">CONTACTO</button>
       </div>
 
       <div class="footer-sys-id">
@@ -595,7 +604,9 @@
 
   <!-- Scripts -->
   <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/projects-data.js"></script>
+  <script src="js/case-study-demos.js"></script>
   <script src="js/audio-engine.js"></script>
   <script src="js/spider-network.js"></script>
   <script src="js/spidey-tracker.js"></script>

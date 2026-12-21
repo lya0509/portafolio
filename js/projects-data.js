@@ -500,11 +500,11 @@ const ARSENAL_DATA = {
     icon: "cpu",
     skills: [
       {
-        name: "Python / FastAPI",
+        name: "Python / Flet / FastAPI",
         tier: "Proyectos reales",
         tierKey: "real",
-        desc: "APIs REST con Pydantic, SQLAlchemy, automatización y bots asíncronos.",
-        projects: ["yv-control-horas", "event-platform", "venezuela-bot-platform"]
+        desc: "APIs REST con Pydantic, GUIs multiplataforma con Flet, automatización y bots asíncronos.",
+        projects: ["yv-control-horas", "inventario-app-py", "event-platform", "venezuela-bot-platform"]
       },
       {
         name: "Docker & Compose",
@@ -539,7 +539,7 @@ const ARSENAL_DATA = {
         tier: "Producción",
         tierKey: "production",
         desc: "Modelado relacional, políticas RLS, autenticación y sync en tiempo real.",
-        projects: ["condominio-parcela28", "plan-progresivo-scout", "domino-score"]
+        projects: ["condominio-parcela28", "plan-progresivo-scout", "domino-score", "inventario-app-py"]
       },
       {
         name: "MySQL & SQLite",

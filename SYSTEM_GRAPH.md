@@ -24,7 +24,8 @@ flowchart TD
     JS_CMD["js/command-palette.js<br/>(Ctrl+K / Cmd+K)"]
     JS_ICONS["js/icons.js"]
     JS_AUDIO["js/audio-engine.js"]
-    JS_I18N["js/i18n.js<br/>(Oculto en v1; listo para v2)"]
+    JS_DEMOS["js/case-study-demos.js<br/>(4 micro-simuladores sintéticos ES/EN)"]
+    JS_I18N["js/i18n.js<br/>(Motor bilingüe ES/EN activo en v2)"]
 
     ASSET_CV["assets/CV-Juan-Laya.pdf"]
     ASSET_OG["assets/og-image.jpg (1200x630)"]

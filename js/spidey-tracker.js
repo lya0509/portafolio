@@ -322,6 +322,9 @@ class SpideyTrackerConsole {
     this.tipStack.textContent = node.tag;
     this.tipStatus.textContent = node.status;
     this.tipFlag.style.display = node.isFlagship ? "inline-flex" : "none";
+    const isEn = window.i18n && window.i18n.currentLang === "en";
+    this.tipFlag.textContent = isEn ? "CASE" : "CASO";
+    this.tipBtn.textContent = isEn ? "View case / architecture ↗" : "Ver caso / arquitectura ↗";
 
     this.tooltipEl.classList.add("visible");
 

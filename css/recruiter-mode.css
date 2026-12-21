@@ -284,3 +284,32 @@ body.recruiter-mode .arch-svg-wrap rect {
   fill: #ffffff;
   stroke: #0f4c81;
 }
+
+body.recruiter-mode .cs-demo-box {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+body.recruiter-mode .cs-demo-badge {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e3a8a;
+}
+
+body.recruiter-mode .cs-demo-input {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+body.recruiter-mode .cs-demo-output {
+  background: #ffffff;
+  color: #0f172a;
+  border-left-color: #0f4c81;
+}
+
+body.recruiter-mode .cs-demo-code {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: #334155;
+}

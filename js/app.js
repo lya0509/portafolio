@@ -420,7 +420,10 @@ function initModalInspector() {
     if (window.goToModule) window.goToModule("module-comms");
     const msgInput = document.getElementById("commMessage");
     if (msgInput) {
-      msgInput.value = `Hola Juan, me interesa solicitar un walkthrough / demo del proyecto "${projectTitle}".`;
+      const isEn = window.i18n && window.i18n.currentLang === "en";
+      msgInput.value = isEn
+        ? `Hi Juan, I would like to request a walkthrough / demo of "${projectTitle}".`
+        : `Hola Juan, me interesa solicitar un walkthrough / demo del proyecto "${projectTitle}".`;
       setTimeout(() => msgInput.focus(), 120);
     }
   };
@@ -455,6 +458,12 @@ function initModalInspector() {
       stdWrap.style.display = "none";
 
       document.getElementById("modalProblemText").textContent = proj.caseStudy.problem;
+      const demoSection = document.getElementById("modalDemoSection");
+      const demoContainer = document.getElementById("modalDemoContainer");
+      if (demoSection && demoContainer && window.renderCaseStudyDemo) {
+        window.renderCaseStudyDemo(proj.id, demoContainer);
+        demoSection.style.display = demoContainer.style.display;
+      }
       document.getElementById("modalArchSvgWrap").innerHTML = buildArchSvg(proj.caseStudy.architectureDiagram);
       document.getElementById("modalDecisionsList").innerHTML = (proj.caseStudy.decisions || [])
         .map((d) => `<li>${d}</li>`)
@@ -489,20 +498,21 @@ function initModalInspector() {
 
     const repoArea = document.getElementById("modalRepoStatusArea");
     const safeTitle = String(proj.title || "").replace(/'/g, "\\'");
+    const t = (k, fallback) => (window.i18n ? window.i18n.t(k) : fallback);
     if (proj.github && proj.github.startsWith("https://github.com/lya0509/")) {
       const ghIcon = window.getHudIcon ? window.getHudIcon("github", 14) : "";
       repoArea.innerHTML = `
         <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-outline" style="font-size: 0.75rem; padding: 0.45rem 1rem;">
-          ${ghIcon} Ver repo en GitHub ↗
+          ${ghIcon} ${t("repoPublic", "Ver repo en GitHub ↗")}
         </a>
       `;
     } else {
       const lockIcon = window.getHudIcon ? window.getHudIcon("lock", 14) : "";
       repoArea.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-          <span class="repo-private-badge">${lockIcon} Repo privado — arquitectura bajo solicitud</span>
+          <span class="repo-private-badge">${lockIcon} ${t("repoPrivate", "Repo privado — arquitectura bajo solicitud")}</span>
           <button type="button" class="hud-btn hud-btn-outline" style="font-size: 0.74rem; padding: 0.45rem 0.9rem;" onclick="window.requestWalkthrough('${safeTitle}')">
-            Solicitar walkthrough / demo
+            ${t("btnWalkthrough", "Solicitar walkthrough / demo")}
           </button>
         </div>
       `;
@@ -563,7 +573,8 @@ function initCommsTerminal() {
         messageInput.setAttribute("aria-describedby", "transmissionStatus");
       }
       if (statusEl) {
-        statusEl.innerHTML = `<span style="color: var(--hud-amber);">Completa todos los campos antes de enviar.</span>`;
+        const msg = window.i18n ? window.i18n.t("formMissing") : "Completa todos los campos antes de enviar.";
+        statusEl.innerHTML = `<span style="color: var(--hud-amber);">${msg}</span>`;
       }
       return;
     }
@@ -573,7 +584,8 @@ function initCommsTerminal() {
       emailInput.setAttribute("aria-invalid", "true");
       emailInput.setAttribute("aria-describedby", "transmissionStatus");
       if (statusEl) {
-        statusEl.innerHTML = `<span style="color: var(--hud-amber);">Ingresa un correo electrónico válido.</span>`;
+        const msg = window.i18n ? window.i18n.t("formInvalidEmail") : "Ingresa un correo electrónico válido.";
+        statusEl.innerHTML = `<span style="color: var(--hud-amber);">${msg}</span>`;
       }
       emailInput.focus();
       return;
