@@ -27,7 +27,7 @@ flowchart TD
     JS_I18N["js/i18n.js<br/>(Oculto en v1; listo para v2)"]
 
     ASSET_CV["assets/CV-Juan-Laya.pdf"]
-    ASSET_OG["assets/og-image.png (1200x630)"]
+    ASSET_OG["assets/og-image.jpg (1200x630)"]
     ASSET_FAV["assets/favicon.svg"]
     SEO["robots.txt + sitemap.xml"]
     WEB3["Web3Forms API<br/>(https://api.web3forms.com/submit)"]

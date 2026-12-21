@@ -164,7 +164,7 @@ const PROJECTS_DATA = [
         "Eliminación de versiones desactualizadas de Excel circulando por mensajería."
       ]
     },
-    github: "https://github.com/lya0509/Scoutplan"
+    github: ""
   },
   {
     id: "app-qr-scout",
