@@ -190,6 +190,7 @@ body::after {
   background: transparent;
   border: none;
   padding: 0.25rem;
+  min-height: 44px;
   border-radius: 4px;
   cursor: pointer;
   white-space: nowrap;
@@ -239,6 +240,25 @@ body::after {
   min-width: 0;
   flex: 1 1 auto;
   justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .hud-nav-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28px;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to left, rgba(6, 12, 20, 0.96), transparent);
+  }
+  body.recruiter-mode .hud-nav-wrap::after {
+    background: linear-gradient(to left, #ffffff, transparent);
+  }
+  .hud-nav {
+    padding-right: 1.75rem;
+  }
 }
 
 .hud-nav {
@@ -313,6 +333,7 @@ body::after {
 .telemetry-val {
   color: var(--hud-cyan);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .cmd-trigger-btn,

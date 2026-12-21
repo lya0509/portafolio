@@ -72,7 +72,7 @@ const PROJECTS_DATA = [
       backend: "Supabase Cloud Database & Storage",
       modules: ["Live Scoreboard", "Audio FX Engine", "Rankings Matrix", "Social Share"]
     },
-    github: "https://github.com/lya0509"
+    github: "https://github.com/lya0509/domino"
   },
   {
     id: "yv-control-horas",
@@ -164,7 +164,7 @@ const PROJECTS_DATA = [
         "Eliminación de versiones desactualizadas de Excel circulando por mensajería."
       ]
     },
-    github: ""
+    github: "https://github.com/lya0509/Scoutplan"
   },
   {
     id: "app-qr-scout",
@@ -239,7 +239,7 @@ const PROJECTS_DATA = [
       backend: "Python FastAPI + SQLAlchemy + PostgreSQL",
       modules: ["Event Scheduler", "Scoring Engine", "Participant Gateway"]
     },
-    github: "https://github.com/lya0509"
+    github: ""
   },
   {
     id: "runner-scout-2026",
@@ -310,7 +310,7 @@ const PROJECTS_DATA = [
       backend: "Supabase PostgreSQL Cloud DB",
       frontend: "React Management Console"
     },
-    github: "https://github.com/lya0509"
+    github: ""
   },
   {
     id: "music-streaming-core",
@@ -335,7 +335,7 @@ const PROJECTS_DATA = [
       backend: "Go SDK Low-Latency Audio Decoding Engine",
       modules: ["FLAC Streamer", "Tag Extractor", "Equalizer DSP"]
     },
-    github: "https://github.com/lya0509"
+    github: ""
   },
   {
     id: "inventario-app-py",
@@ -360,7 +360,7 @@ const PROJECTS_DATA = [
       backend: "SQLite3 Relational Storage",
       modules: ["Kardex Engine", "Alert Matrix", "Catalog Management"]
     },
-    github: ""
+    github: "https://github.com/lya0509/Inventario_nube"
   },
   {
     id: "scouts-web-portal",
@@ -408,7 +408,7 @@ const PROJECTS_DATA = [
       frontend: "Semantic HTML5 + Custom CSS3",
       modules: ["Hero Showcase", "Feature Grid", "Interactive CTA"]
     },
-    github: "https://github.com/lya0509"
+    github: ""
   },
   {
     id: "weather-intel-app",
@@ -432,7 +432,7 @@ const PROJECTS_DATA = [
       backend: "OpenWeatherMap REST Endpoints",
       modules: ["Data Formatter", "Atmospheric Radar", "Forecast Timeline"]
     },
-    github: "https://github.com/lya0509"
+    github: ""
   }
 ];
 

@@ -56,6 +56,11 @@ flowchart TD
 ---
 
 ## Registro de Avances
+- **2026-12-21 — Gemini Helium (Fix v1.1 + Deep-linking + Pulido):**
+  - **Críticos (`🔴`):** Recruiter View móvil apilado en 1 columna (`css/recruiter-mode.css`); `pointer-events: none` por defecto y `auto` en `.open` para `#projectModalOverlay` y `#commandPaletteOverlay`; helper reutilizable `window.trapFocus(container, e)` + `Escape` global en `document` + retorno de foco al trigger.
+  - **Importantes (`🟠`):** Diagrama SVG ampliado (`viewBox="0 0 680 124"`, cajas de `204px`) sin overflow de texto; `domino-score` enlazado a su repo público real (`https://github.com/lya0509/domino`) y CTA `"Solicitar walkthrough / demo"` (precargando `#commMessage`) en proyectos sin repo público dedicado; `14/14` hotspots del radar con tooltip unificado en `focus`, área táctil `44x44px` y flujo `1er tap = tooltip, 2do tap = abrir modal`; `aria-invalid` + `aria-describedby` en `#secureChannelForm`.
+  - **Pulido (`🟡`):** Bloque `.recruiter-highlights` de 3 logros reales en Recruiter View Desktop; tarjetas unificadas en `#projectModalOverlay`; etiquetas neutras (`PORTAFOLIO`, `JUAN LAYA`, `DISPONIBLE`) solo en `body.recruiter-mode`; placeholder corto y `padding-bottom` en `Ctrl+K`; *fade mask* en `.hud-nav-wrap` móvil; `white-space: nowrap` en reloj del header y hero más compacto en `1440x900`.
+  - **Deep-linking:** `initDeepLinking()` con `?project=<slug>` (whitelist contra `PROJECTS_DATA`) y `history.replaceState` al abrir/cerrar el drawer.
 - **2026-12-20 — Gemini Helium:** Cierre de producción para GitHub Pages:
   - Copia de `assets/CV-Juan-Laya.pdf` desde `CV_Juan_Luis_Laya_Rojas.pdf` (78 KB).
   - Generación de `assets/og-image.png` (`1200x630`) + actualización de `og:url`, `og:image`, `twitter:image` y `<link rel="canonical">`.

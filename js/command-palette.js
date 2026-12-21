@@ -7,6 +7,7 @@
   let listEl = null;
   let activeIndex = 0;
   let currentItems = [];
+  let lastTriggerEl = null;
 
   function buildActions() {
     const icon = (name) => (window.getHudIcon ? window.getHudIcon(name, 15) : "");
@@ -88,7 +89,7 @@
       <div class="cmd-palette-dialog">
         <div class="cmd-palette-search-row">
           <span class="cmd-palette-icon">${window.getHudIcon ? window.getHudIcon("search", 16) : ""}</span>
-          <input id="cmdPaletteInput" class="cmd-palette-input" type="text" placeholder="Buscar sección, proyecto o tecnología (ej. Supabase, Flutter)..." autocomplete="off" />
+          <input id="cmdPaletteInput" class="cmd-palette-input" type="text" placeholder="Buscar proyecto o tech (ej. Supabase, Flutter)..." autocomplete="off" />
           <kbd class="cmd-kbd">ESC</kbd>
         </div>
         <div id="cmdPaletteList" class="cmd-palette-list" role="listbox"></div>
@@ -190,6 +191,7 @@
 
   function openPalette() {
     createPaletteDOM();
+    lastTriggerEl = document.activeElement;
     activeIndex = 0;
     input.value = "";
     renderList("");
@@ -198,8 +200,12 @@
   }
 
   function closePalette() {
-    if (!overlay) return;
+    if (!overlay || !overlay.classList.contains("open")) return;
     overlay.classList.remove("open");
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
   }
 
   window.openCommandPalette = openPalette;
@@ -209,7 +215,7 @@
     const trigger = document.getElementById("cmdPaletteBtn");
     if (trigger) trigger.addEventListener("click", openPalette);
 
-    window.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (overlay && overlay.classList.contains("open")) {
@@ -217,6 +223,14 @@
         } else {
           openPalette();
         }
+        return;
+      }
+      if (!overlay || !overlay.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === "Tab" && window.trapFocus) {
+        window.trapFocus(overlay, e);
       }
     });
   });

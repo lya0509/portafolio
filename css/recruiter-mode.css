@@ -104,6 +104,53 @@ body.recruiter-mode .core-layout {
   grid-template-columns: 1.55fr 1fr;
 }
 
+@media (max-width: 1080px) {
+  body.recruiter-mode .core-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.recruiter-highlights {
+  display: none;
+}
+
+body.recruiter-mode .recruiter-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.recruiter-highlight-item {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem;
+}
+
+.recruiter-highlight-val {
+  font-family: var(--font-hud-header);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f4c81;
+  line-height: 1.2;
+}
+
+.recruiter-highlight-label {
+  font-size: 0.75rem;
+  color: #475569;
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 640px) {
+  body.recruiter-mode .recruiter-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
 body.recruiter-mode .spidey-tracker-container {
   display: none;
 }
@@ -111,6 +158,7 @@ body.recruiter-mode .spidey-tracker-container {
 body.recruiter-mode .hero-meta-list,
 body.recruiter-mode .skill-row,
 body.recruiter-mode .case-study-block,
+body.recruiter-mode .case-study-list,
 body.recruiter-mode .arch-svg-wrap {
   background: #f8fafc;
   border-color: #cbd5e1;

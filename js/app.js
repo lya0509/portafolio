@@ -14,7 +14,34 @@ document.addEventListener("DOMContentLoaded", () => {
   initCopyEmail();
   initModalInspector();
   initInitiateScanBtn();
+  initDeepLinking();
 });
+
+/* ==========================================================================
+   0. REUSABLE FOCUS TRAP HELPER
+   ========================================================================== */
+window.trapFocus = function (container, event) {
+  if (!container || event.key !== "Tab") return;
+  const focusables = Array.from(
+    container.querySelectorAll(
+      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.offsetParent !== null);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (event.shiftKey) {
+    if (document.activeElement === first || !container.contains(document.activeElement)) {
+      event.preventDefault();
+      last.focus();
+    }
+  } else {
+    if (document.activeElement === last || !container.contains(document.activeElement)) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+};
 
 /* ==========================================================================
    1. RECRUITER VIEW / HUD MODE TOGGLE (persisted in localStorage)
@@ -37,6 +64,14 @@ function initRecruiterMode() {
     if (label) {
       label.textContent = isRecruiter ? "HUD Mode" : "Recruiter View";
     }
+    const brandLogoText = document.getElementById("brandLogoText");
+    const brandBadge = document.getElementById("brandBadge");
+    const footerBrandText = document.getElementById("footerBrandText");
+    const footerSysId = document.getElementById("footerSysId");
+    if (brandLogoText) brandLogoText.innerHTML = isRecruiter ? "PORTAFOLIO" : "SPIDEY<span>_OS</span>";
+    if (brandBadge) brandBadge.textContent = isRecruiter ? "JUAN LAYA" : "JUAN_LAYA // MARK_06";
+    if (footerBrandText) footerBrandText.textContent = isRecruiter ? "© 2026 JUAN LAYA // PORTAFOLIO" : "© 2026 JUAN LAYA // SPIDEY_OS";
+    if (footerSysId) footerSysId.textContent = isRecruiter ? "DISPONIBLE" : "SPIDEY_HUD // SYS_READY";
     localStorage.setItem(STORAGE_KEY, isRecruiter ? "1" : "0");
   }
 
@@ -330,30 +365,30 @@ function renderArsenal() {
 function buildArchSvg(diagram) {
   if (!diagram) return "";
   return `
-    <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de arquitectura: ${diagram.frontend} hacia ${diagram.api} hacia ${diagram.db}">
+    <svg viewBox="0 0 680 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de arquitectura: ${diagram.frontend} hacia ${diagram.api} hacia ${diagram.db}">
       <defs>
         <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#00d2ff" />
         </marker>
       </defs>
-      <rect x="10" y="20" width="165" height="80" rx="8" fill="#091524" stroke="#00d2ff" stroke-width="1.5"/>
-      <text x="92" y="45" text-anchor="middle" fill="#00f2fe" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">FRONTEND</text>
-      <text x="92" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.frontend}</text>
-      <text x="92" y="85" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="9">${diagram.frontendSub || ""}</text>
+      <rect x="8" y="20" width="204" height="84" rx="8" fill="#091524" stroke="#00d2ff" stroke-width="1.5"/>
+      <text x="110" y="45" text-anchor="middle" fill="#00f2fe" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">FRONTEND</text>
+      <text x="110" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.frontend}</text>
+      <text x="110" y="86" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="8.5">${diagram.frontendSub || ""}</text>
 
-      <line x1="175" y1="60" x2="213" y2="60" stroke="#00d2ff" stroke-width="1.8" marker-end="url(#archArrow)"/>
+      <line x1="212" y1="62" x2="236" y2="62" stroke="#00d2ff" stroke-width="1.8" marker-end="url(#archArrow)"/>
 
-      <rect x="218" y="20" width="165" height="80" rx="8" fill="#091524" stroke="#ff1744" stroke-width="1.5"/>
-      <text x="300" y="45" text-anchor="middle" fill="#ff6b81" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">API / BaaS</text>
-      <text x="300" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.api}</text>
-      <text x="300" y="85" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="9">${diagram.apiSub || ""}</text>
+      <rect x="238" y="20" width="204" height="84" rx="8" fill="#091524" stroke="#ff1744" stroke-width="1.5"/>
+      <text x="340" y="45" text-anchor="middle" fill="#ff6b81" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">API / BaaS</text>
+      <text x="340" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.api}</text>
+      <text x="340" y="86" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="8.5">${diagram.apiSub || ""}</text>
 
-      <line x1="383" y1="60" x2="421" y2="60" stroke="#00d2ff" stroke-width="1.8" marker-end="url(#archArrow)"/>
+      <line x1="442" y1="62" x2="466" y2="62" stroke="#00d2ff" stroke-width="1.8" marker-end="url(#archArrow)"/>
 
-      <rect x="426" y="20" width="164" height="80" rx="8" fill="#091524" stroke="#10ac84" stroke-width="1.5"/>
-      <text x="508" y="45" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">DB / INFRA</text>
-      <text x="508" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.db}</text>
-      <text x="508" y="85" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="9">${diagram.dbSub || ""}</text>
+      <rect x="468" y="20" width="204" height="84" rx="8" fill="#091524" stroke="#10ac84" stroke-width="1.5"/>
+      <text x="570" y="45" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">DB / INFRA</text>
+      <text x="570" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">${diagram.db}</text>
+      <text x="570" y="86" text-anchor="middle" fill="#93b0ca" font-family="JetBrains Mono, monospace" font-size="8.5">${diagram.dbSub || ""}</text>
     </svg>
   `;
 }
@@ -362,18 +397,46 @@ function initModalInspector() {
   const overlay = document.getElementById("projectModalOverlay");
   const closeBtn = document.getElementById("modalCloseBtn");
   if (!overlay) return;
+  let lastTriggerEl = null;
 
   function closeModal() {
+    if (!overlay.classList.contains("open")) return;
     overlay.classList.remove("open");
     if (window.hudAudio) window.hudAudio.playCloseModal();
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("project")) {
+      url.searchParams.delete("project");
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
   }
+
+  window.closeProjectModal = closeModal;
+  window.requestWalkthrough = function (projectTitle) {
+    closeModal();
+    if (window.goToModule) window.goToModule("module-comms");
+    const msgInput = document.getElementById("commMessage");
+    if (msgInput) {
+      msgInput.value = `Hola Juan, me interesa solicitar un walkthrough / demo del proyecto "${projectTitle}".`;
+      setTimeout(() => msgInput.focus(), 120);
+    }
+  };
 
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
   overlay.addEventListener("click", (e) => {
     if (e.target === overlay) closeModal();
   });
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay.classList.contains("open")) closeModal();
+  document.addEventListener("keydown", (e) => {
+    if (!overlay.classList.contains("open")) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+    } else if (e.key === "Tab" && window.trapFocus) {
+      window.trapFocus(overlay, e);
+    }
   });
 
   window.openProjectModal = function (projectId) {
@@ -425,19 +488,31 @@ function initModalInspector() {
     document.getElementById("modalProjectEnv").textContent = `Entorno: ${proj.environment || "Proyecto"} · Estado: ${proj.status}`;
 
     const repoArea = document.getElementById("modalRepoStatusArea");
-    if (proj.repoStatus === "private") {
-      const lockIcon = window.getHudIcon ? window.getHudIcon("lock", 14) : "";
-      repoArea.innerHTML = `<span class="repo-private-badge">${lockIcon} Repo privado — arquitectura bajo solicitud</span>`;
-    } else {
+    const safeTitle = String(proj.title || "").replace(/'/g, "\\'");
+    if (proj.github && proj.github.startsWith("https://github.com/lya0509/")) {
       const ghIcon = window.getHudIcon ? window.getHudIcon("github", 14) : "";
       repoArea.innerHTML = `
-        <a href="${proj.github || "https://github.com/lya0509"}" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-outline" style="font-size: 0.75rem; padding: 0.45rem 1rem;">
-          ${ghIcon} Ver en GitHub ↗
+        <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-outline" style="font-size: 0.75rem; padding: 0.45rem 1rem;">
+          ${ghIcon} Ver repo en GitHub ↗
         </a>
+      `;
+    } else {
+      const lockIcon = window.getHudIcon ? window.getHudIcon("lock", 14) : "";
+      repoArea.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          <span class="repo-private-badge">${lockIcon} Repo privado — arquitectura bajo solicitud</span>
+          <button type="button" class="hud-btn hud-btn-outline" style="font-size: 0.74rem; padding: 0.45rem 0.9rem;" onclick="window.requestWalkthrough('${safeTitle}')">
+            Solicitar walkthrough / demo
+          </button>
+        </div>
       `;
     }
 
+    lastTriggerEl = document.activeElement;
     overlay.classList.add("open");
+    const url = new URL(window.location.href);
+    url.searchParams.set("project", proj.id);
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
     if (window.hudAudio) window.hudAudio.playOpenModal();
     if (closeBtn) setTimeout(() => closeBtn.focus(), 40);
   };
@@ -469,7 +544,24 @@ function initCommsTerminal() {
     const email = emailInput.value.trim();
     const message = messageInput.value.trim();
 
+    [nameInput, emailInput, messageInput].forEach((el) => {
+      el.removeAttribute("aria-invalid");
+      el.removeAttribute("aria-describedby");
+    });
+
     if (!name || !email || !message) {
+      if (!name) {
+        nameInput.setAttribute("aria-invalid", "true");
+        nameInput.setAttribute("aria-describedby", "transmissionStatus");
+      }
+      if (!email) {
+        emailInput.setAttribute("aria-invalid", "true");
+        emailInput.setAttribute("aria-describedby", "transmissionStatus");
+      }
+      if (!message) {
+        messageInput.setAttribute("aria-invalid", "true");
+        messageInput.setAttribute("aria-describedby", "transmissionStatus");
+      }
       if (statusEl) {
         statusEl.innerHTML = `<span style="color: var(--hud-amber);">Completa todos los campos antes de enviar.</span>`;
       }
@@ -478,6 +570,8 @@ function initCommsTerminal() {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
+      emailInput.setAttribute("aria-invalid", "true");
+      emailInput.setAttribute("aria-describedby", "transmissionStatus");
       if (statusEl) {
         statusEl.innerHTML = `<span style="color: var(--hud-amber);">Ingresa un correo electrónico válido.</span>`;
       }
@@ -583,6 +677,17 @@ function initCopyEmail() {
   };
 
   if (btn) btn.addEventListener("click", window.copyPortfolioEmail);
+}
+
+function initDeepLinking() {
+  const params = new URLSearchParams(window.location.search);
+  const projectSlug = params.get("project");
+  if (projectSlug && typeof PROJECTS_DATA !== "undefined") {
+    const exists = PROJECTS_DATA.some((p) => p.id === projectSlug);
+    if (exists && window.openProjectModal) {
+      window.openProjectModal(projectSlug);
+    }
+  }
 }
 
 /* ==========================================================================

@@ -275,25 +275,34 @@ class SpideyTrackerConsole {
       btn.setAttribute("aria-label", `${node.name} (${node.tag})`);
 
       btn.addEventListener("mouseenter", () => this.showTooltip(node));
-      btn.addEventListener("focus", () => this.showTooltip(node));
+      btn.addEventListener("focus", () => {
+        clearTimeout(this._hideTimer);
+        this.showTooltip(node);
+      });
       btn.addEventListener("mouseleave", () => {
-        setTimeout(() => {
+        clearTimeout(this._hideTimer);
+        this._hideTimer = setTimeout(() => {
           if (!this.isPointerInTooltip && document.activeElement !== btn) {
             this.hideTooltip();
           }
         }, 90);
       });
       btn.addEventListener("blur", () => {
-        setTimeout(() => {
-          if (!this.isPointerInTooltip) this.hideTooltip();
+        clearTimeout(this._hideTimer);
+        this._hideTimer = setTimeout(() => {
+          const active = document.activeElement;
+          const stillOnHotspot = active && active.classList && active.classList.contains("radar-pin-hotspot");
+          if (!this.isPointerInTooltip && !stillOnHotspot) this.hideTooltip();
         }, 120);
       });
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (this.activeNode && this.activeNode.id === node.id && window.openProjectModal) {
+        if (this.activeNode && this.activeNode.id === node.id && this.lastTappedId === node.id && window.openProjectModal) {
+          this.lastTappedId = null;
           if (window.hudAudio) window.hudAudio.playClick();
           window.openProjectModal(node.id);
         } else {
+          this.lastTappedId = node.id;
           this.showTooltip(node);
           node.ping = 1.0;
           if (window.hudAudio) window.hudAudio.playHover();
