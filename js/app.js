@@ -441,20 +441,30 @@ function initModalInspector() {
 }
 
 /* ==========================================================================
-   9. CONTACT FORM (configurable endpoint) & COPY EMAIL
+   9. CONTACT FORM (Web3Forms + validation + honeypot) & COPY EMAIL
    ========================================================================== */
 function initCommsTerminal() {
   const form = document.getElementById("secureChannelForm");
   const statusEl = document.getElementById("transmissionStatus");
   const loader = document.getElementById("terminalLoader");
   const progressBar = document.getElementById("terminalProgressBar");
+  const submitBtn = document.getElementById("commSubmitBtn");
   if (!form) return;
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("commName").value.trim();
-    const email = document.getElementById("commEmail").value.trim();
-    const message = document.getElementById("commMessage").value.trim();
+    const nameInput = document.getElementById("commName");
+    const emailInput = document.getElementById("commEmail");
+    const messageInput = document.getElementById("commMessage");
+    const botcheck = document.getElementById("commBotcheck");
+    const accessKeyInput = form.querySelector('input[name="access_key"]');
+
+    // Anti-spam honeypot: silent ignore if triggered
+    if (botcheck && botcheck.checked) return;
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim();
 
     if (!name || !email || !message) {
       if (statusEl) {
@@ -463,12 +473,21 @@ function initCommsTerminal() {
       return;
     }
 
-    const endpoint = (form.getAttribute("data-endpoint") || "").trim();
-
-    if (!endpoint) {
-      // Fallback honesto cuando aún no hay endpoint Formspree/Web3Forms configurado
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
       if (statusEl) {
-        statusEl.innerHTML = `<span style="color: var(--hud-amber);">Envío web aún no configurado en este entorno. Usa "Copiar correo" o abre tu cliente de correo.</span>`;
+        statusEl.innerHTML = `<span style="color: var(--hud-amber);">Ingresa un correo electrónico válido.</span>`;
+      }
+      emailInput.focus();
+      return;
+    }
+
+    const endpoint = (form.getAttribute("data-endpoint") || "").trim();
+    const accessKey = accessKeyInput ? accessKeyInput.value.trim() : "";
+
+    if (!endpoint || !accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
+      if (statusEl) {
+        statusEl.innerHTML = `<span style="color: var(--hud-amber);">Falta configurar tu access key de Web3Forms. Usa "Copiar correo" o abre tu cliente de correo.</span>`;
       }
       const mailSubject = encodeURIComponent(`[Portafolio] Contacto de ${name}`);
       const mailBody = encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\n\n${message}`);
@@ -476,7 +495,12 @@ function initCommsTerminal() {
       return;
     }
 
+    const originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
     try {
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando...";
+      }
       if (loader) loader.classList.add("active");
       if (progressBar) progressBar.style.width = "60%";
       if (statusEl) statusEl.textContent = "Enviando mensaje...";
@@ -484,10 +508,21 @@ function initCommsTerminal() {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, message })
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `[Portafolio] Contacto de ${name}`,
+          from_name: "Portafolio Juan Laya",
+          name,
+          email,
+          message,
+          botcheck: ""
+        })
       });
 
-      if (!res.ok) throw new Error("Error HTTP al enviar");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) {
+        throw new Error(data.message || "Error HTTP al enviar");
+      }
 
       if (progressBar) progressBar.style.width = "100%";
       if (statusEl) {
@@ -500,6 +535,10 @@ function initCommsTerminal() {
         statusEl.innerHTML = `<span style="color: var(--hud-spidey-red);">No se pudo enviar por el formulario. Escribe directo a juanluislaya@gmail.com.</span>`;
       }
     } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+      }
       setTimeout(() => {
         if (loader) loader.classList.remove("active");
         if (progressBar) progressBar.style.width = "0%";
