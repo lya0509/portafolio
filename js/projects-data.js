@@ -565,3 +565,222 @@ const ARSENAL_DATA = {
     ]
   }
 };
+
+/* ==========================================================================
+   ENGLISH LOCALIZATION OVERLAY (v2.2)
+   Natural technical English aligned with CV_Juan_Luis_Laya_Rojas_IA_EN.pdf
+   ========================================================================== */
+const ENV_EN = {
+  "Producción": "Production",
+  "Cliente privado": "Private client",
+  "Open Source": "Open Source",
+  "Proyecto académico": "Academic project"
+};
+
+const TIER_EN = {
+  "production": "Production",
+  "real": "Real projects",
+  "learning": "Learning"
+};
+
+const PROJECTS_EN = {
+  "condominio-parcela28": {
+    subtitle: "Residential & Financial Management System",
+    description: "Web platform for condo administration, billing, receipts, payment tracking, and automated reporting backed by Supabase.",
+    caseStudy: {
+      problem: "Residential administration relied on manual spreadsheets with payment reconciliation errors and low transparency for homeowners.",
+      decisions: [
+        "Relational schema in PostgreSQL/Supabase with Row Level Security (RLS) separating admin and resident roles.",
+        "Modular React + TypeScript SPA with automated receipt generation and payment balance tracking.",
+        "Audit-friendly reporting flow for expenses, quotas, and payment proofs."
+      ],
+      impact: "Centralized financial control and reduced reconciliation errors across residential billing cycles.",
+      archNodes: [
+        { label: "React + TS", sub: "SPA Frontend" },
+        { label: "Supabase Auth", sub: "RLS Policies" },
+        { label: "PostgreSQL", sub: "Billing & Audit" }
+      ]
+    }
+  },
+  "domino-score": {
+    subtitle: "Mobile Scoring & Live Rankings App",
+    description: "Cross-platform mobile app built with React Native / Expo for live domino match scoring, history, and player rankings."
+  },
+  "yv-control-horas": {
+    title: "YV - Time Tracking & SAP Connector",
+    subtitle: "Corporate System with Docker & SAP Integration",
+    description: "Containerized time-tracking platform with React/TypeScript frontend, Python/FastAPI API, and an isolated SAP connector service.",
+    caseStudy: {
+      problem: "Operational teams tracked project hours in disconnected files before manually loading them into corporate SAP workflows.",
+      decisions: [
+        "Docker Compose architecture isolating frontend, REST API (FastAPI + Pydantic), and SAP connector.",
+        "Strict input validation and schema normalization prior to ERP synchronization.",
+        "Reproducible containerized deployment for predictable client-side operation."
+      ],
+      impact: "Eliminated manual re-entry steps and standardized time-tracking exports for corporate review.",
+      archNodes: [
+        { label: "React + TS", sub: "Time Portal" },
+        { label: "FastAPI", sub: "REST & Validation" },
+        { label: "SAP Connector", sub: "Docker Service" }
+      ]
+    }
+  },
+  "plan-progresivo-scout": {
+    subtitle: "Technical Progression & Calendar Management",
+    description: "Mobile application managing over 55,000 Scout curriculum records, progress tracking, and cloud synchronization.",
+    caseStudy: {
+      problem: "Tracking youth progression across tens of thousands of curriculum milestones required fast offline-friendly lookup and reliable sync.",
+      decisions: [
+        "React Native / Expo architecture optimized for mobile lists and quick milestone filtering.",
+        "Structured PostgreSQL/Supabase data model supporting +55,000 curriculum records.",
+        "Cloud sync flow keeping leader and unit records consistent across devices."
+      ],
+      impact: "Enabled fast access to +55,000 structured records with reliable cross-device progress tracking.",
+      archNodes: [
+        { label: "React Native", sub: "Expo Mobile" },
+        { label: "Supabase", sub: "Cloud Sync" },
+        { label: "PostgreSQL", sub: "+55k Records" }
+      ]
+    }
+  },
+  "app-qr-scout": {
+    subtitle: "High-Speed QR Check-in & Event Access",
+    description: "Flutter mobile scanner for rapid event accreditation, QR validation, and attendance tracking in field conditions."
+  },
+  "app-maria-contable": {
+    subtitle: "Accounting & Business Invoicing Software",
+    description: "Desktop/business accounting application for invoicing, ledger tracking, inventory control, and financial reports."
+  },
+  "event-platform": {
+    subtitle: "Comprehensive Event & Scoring Manager",
+    description: "Web platform for organizing competitive events, participant registration, live scoreboards, and administrative panels."
+  },
+  "runner-scout-2026": {
+    subtitle: "Live Timing & Bulk Data Import System",
+    description: "Flutter + Firebase Cloud Firestore timing platform for sports events with real-time leaderboards and bulk participant loading.",
+    caseStudy: {
+      problem: "Running events needed accurate lap/finish timing, instant scoreboard updates, and fast bulk registration imports.",
+      decisions: [
+        "Flutter client tailored for rapid field operation under bright outdoor conditions.",
+        "Firebase Cloud Firestore real-time listeners broadcasting finish times instantaneously.",
+        "Bulk import pipeline validating runner IDs and categories before race start."
+      ],
+      impact: "Delivered live race timing and instant results visibility across event checkpoints.",
+      archNodes: [
+        { label: "Flutter App", sub: "Field Timing" },
+        { label: "Firestore", sub: "Realtime Sync" },
+        { label: "Bulk Import", sub: "CSV Validation" }
+      ]
+    }
+  },
+  "venezuela-bot-platform": {
+    subtitle: "Automation & Geo-Cloud Bot Services",
+    description: "Asynchronous Python Telegram bot integrating external cloud APIs, automated notifications, and utility workflows."
+  },
+  "music-streaming-core": {
+    subtitle: "Multimedia Player & High-Res FLAC Core",
+    description: "Audio player exploration combining native Android/Kotlin integration with low-latency Go decoding research."
+  },
+  "inventario-app-py": {
+    title: "Cloud Inventory Manager",
+    subtitle: "Inventory App with Flet, Supabase & BCV Rates",
+    description: "Cross-platform Python/Flet inventory manager synced with Supabase and automatic BCV exchange rate updates."
+  },
+  "scouts-web-portal": {
+    title: "Scout Web Portal & MySQL",
+    subtitle: "Centralized Member & Branch Registry",
+    description: "PHP and MySQL administrative portal for managing member records, unit branches, and server-side validation."
+  },
+  "nexon-landing": {
+    subtitle: "High-Impact Responsive Web Landing Page",
+    description: "Modern responsive landing page focused on visual hierarchy, smooth micro-interactions, and clean HTML5/CSS3."
+  },
+  "weather-intel-app": {
+    subtitle: "Real-Time Weather Dashboard (OpenWeather API)",
+    description: "Interactive weather viewer consuming OpenWeather API with clean responsive UI and real-time forecast data."
+  }
+};
+
+const ARSENAL_EN = {
+  frontend: {
+    title: "FRONTEND & UI ENGINEERING",
+    tag: "WEB INTERFACES",
+    skills: {
+      "React / TypeScript": "Modular SPAs, hooks, strict typing, financial and corporate dashboards.",
+      "HTML5 / CSS3 Responsive": "CSS Grid, Flexbox, accessibility, performance, and micro-interactions.",
+      "Vite & Tooling Moderno": "Fast bundling, environment variables, and asset organization."
+    }
+  },
+  mobile: {
+    title: "MOBILE ECOSYSTEM",
+    tag: "IOS & ANDROID",
+    skills: {
+      "React Native / Expo": "Cross-platform apps (Expo 54–56), Reanimated, haptics, and cloud sync.",
+      "Flutter / Dart": "Field QR scanning, live timing, and cross-platform operation.",
+      "Kotlin / Android Nativo": "Exploring native modules, FLAC audio, and background services."
+    }
+  },
+  backend: {
+    title: "BACKEND & INFRASTRUCTURE",
+    tag: "APIS & SERVERS",
+    skills: {
+      "Python / Flet / FastAPI": "REST APIs with Pydantic, cross-platform Flet GUIs, automation, and async bots.",
+      "Docker & Compose": "Reproducible environments and service isolation for frontend/API/connectors.",
+      "PHP & Servidores Apache": "Administrative portals and server-side validation with MySQL.",
+      "Go SDK (Audio Core)": "Researching low-latency audio decoding pipelines."
+    }
+  },
+  data: {
+    title: "DATABASES & DATA SCIENCE",
+    tag: "SQL & ANALYTICS",
+    skills: {
+      "PostgreSQL & Supabase": "Relational modeling, RLS policies, authentication, and real-time sync.",
+      "MySQL & SQLite": "Local/remote transactions, inventory, invoicing, and accounting reports.",
+      "Firebase Cloud Firestore": "Real-time sync for sports timing and live events.",
+      "Pandas, NumPy & ML": "Large-scale data cleaning, exploratory analysis, and ML fundamentals."
+    }
+  }
+};
+
+const SKILL_NAME_EN = {
+  "Vite & Tooling Moderno": "Vite & Modern Tooling",
+  "Kotlin / Android Nativo": "Kotlin / Native Android",
+  "PHP & Servidores Apache": "PHP & Apache Servers"
+};
+
+window.getLocalizedProject = function (proj) {
+  const isEn = window.i18n && window.i18n.currentLang === "en";
+  if (!isEn || !proj) return proj;
+  const tr = PROJECTS_EN[proj.id] || {};
+  const merged = Object.assign({}, proj, {
+    title: tr.title || proj.title,
+    subtitle: tr.subtitle || proj.subtitle,
+    description: tr.description || proj.description,
+    summary: tr.description || proj.summary,
+    environment: ENV_EN[proj.environment] || proj.environment
+  });
+  if (proj.caseStudy && tr.caseStudy) {
+    merged.caseStudy = Object.assign({}, proj.caseStudy, tr.caseStudy);
+  }
+  return merged;
+};
+
+window.getLocalizedArsenal = function () {
+  const isEn = window.i18n && window.i18n.currentLang === "en";
+  if (!isEn) return ARSENAL_DATA;
+  const out = {};
+  Object.keys(ARSENAL_DATA).forEach((catKey) => {
+    const cat = ARSENAL_DATA[catKey];
+    const catTr = ARSENAL_EN[catKey] || {};
+    out[catKey] = Object.assign({}, cat, {
+      title: catTr.title || cat.title,
+      tag: catTr.tag || cat.tag,
+      skills: cat.skills.map((s) => Object.assign({}, s, {
+        name: SKILL_NAME_EN[s.name] || s.name,
+        tier: TIER_EN[s.tierKey] || s.tier,
+        desc: (catTr.skills && catTr.skills[s.name]) || s.desc
+      }))
+    });
+  });
+  return out;
+};

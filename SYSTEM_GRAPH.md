@@ -57,6 +57,13 @@ flowchart TD
 ---
 
 ## Registro de Avances
+- **2026-12-21 — Gemini Helium (v2.1 — Branding Unificado, `i18n` 101/101, Liderazgo y Header Móvil):**
+  - Unificación total de marca a `PORTAFOLIO` (`ES`) / `PORTFOLIO` (`EN`) y `JUAN LAYA` en HUD Mode y Recruiter View (eliminando `SPIDEY_OS`, `MARK_06`, `#06-ALPHA`, `SPIDEY` del badge del radar y `SPIDEY_HUD`).
+  - Hero badge actualizado a `● DISPONIBLE · REMOTO / VENEZUELA` (`ES`) / `● AVAILABLE · REMOTE / VENEZUELA` (`EN`) y `heroBio` corregido a **7mo semestre** (`7th semester`) para coincidir con los 5 CVs.
+  - Nuevo bloque en `DIAGNÓSTICO`: **Liderazgo y Participación Destacada / Leadership & Key Events** (Moot Portugal*, Rally Latinoamericano de Innovación / PSM, Hackathon Venezuela INNOVA 2026 / MINCYT).
+  - `js/i18n.js`: diccionario ampliado con paridad **101/101** `ES/EN`, soporte `data-i18n-placeholder` y evento `portfolio:langchange`.
+  - `js/projects-data.js`: overlay bilingüe `PROJECTS_EN` / `ARSENAL_EN` + `window.getLocalizedProject()` / `window.getLocalizedArsenal()` cubriendo los 14 proyectos, 4 Case Studies, 4 categorías, 3 tiers y 14 descripciones de `ARSENAL`.
+  - Header móvil (`css/main.css`): utilidades centradas (`width: 44px; height: 44px; padding: 0; gap: 0; inline-flex`) y fila `.header-telemetry` centrada en `<= 540px` para alineación simétrica.
 - **2026-12-21 — Gemini Helium (Fix v1.1 + Deep-linking + Pulido):**
   - **Críticos (`🔴`):** Recruiter View móvil apilado en 1 columna (`css/recruiter-mode.css`); `pointer-events: none` por defecto y `auto` en `.open` para `#projectModalOverlay` y `#commandPaletteOverlay`; helper reutilizable `window.trapFocus(container, e)` + `Escape` global en `document` + retorno de foco al trigger.
   - **Importantes (`🟠`):** Diagrama SVG ampliado (`viewBox="0 0 680 124"`, cajas de `204px`) sin overflow de texto; `domino-score` enlazado a su repo público real (`https://github.com/lya0509/domino`) y CTA `"Solicitar walkthrough / demo"` (precargando `#commMessage`) en proyectos sin repo público dedicado; `14/14` hotspots del radar con tooltip unificado en `focus`, área táctil `44x44px` y flujo `1er tap = tooltip, 2do tap = abrir modal`; `aria-invalid` + `aria-describedby` en `#secureChannelForm`.

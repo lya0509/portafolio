@@ -10,6 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProjects("all");
   initProjectFilters();
   renderArsenal();
+  window.addEventListener("portfolio:langchange", () => {
+    const activeChip = document.querySelector(".filter-chip.active");
+    const cat = activeChip ? activeChip.getAttribute("data-category") || "all" : "all";
+    renderProjects(cat);
+    renderArsenal();
+  });
   initCommsTerminal();
   initCopyEmail();
   initModalInspector();
@@ -68,10 +74,11 @@ function initRecruiterMode() {
     const brandBadge = document.getElementById("brandBadge");
     const footerBrandText = document.getElementById("footerBrandText");
     const footerSysId = document.getElementById("footerSysId");
-    if (brandLogoText) brandLogoText.innerHTML = isRecruiter ? "PORTAFOLIO" : "SPIDEY<span>_OS</span>";
-    if (brandBadge) brandBadge.textContent = isRecruiter ? "JUAN LAYA" : "JUAN_LAYA // MARK_06";
-    if (footerBrandText) footerBrandText.textContent = isRecruiter ? "© 2026 JUAN LAYA // PORTAFOLIO" : "© 2026 JUAN LAYA // SPIDEY_OS";
-    if (footerSysId) footerSysId.textContent = isRecruiter ? "DISPONIBLE" : "SPIDEY_HUD // SYS_READY";
+    const t = window.i18n ? (k) => window.i18n.t(k) : (k) => k;
+    if (brandLogoText) brandLogoText.textContent = t("brandLogo");
+    if (brandBadge) brandBadge.textContent = t("brandBadge");
+    if (footerBrandText) footerBrandText.textContent = t("footerBrand");
+    if (footerSysId) footerSysId.textContent = t("footerSysId");
     localStorage.setItem(STORAGE_KEY, isRecruiter ? "1" : "0");
   }
 
@@ -238,16 +245,18 @@ function renderProjects(filterCategory = "all", searchTerm = "") {
   const lockIcon = window.getHudIcon ? window.getHudIcon("lock", 12) : "";
   const ghIcon = window.getHudIcon ? window.getHudIcon("github", 12) : "";
 
+  const isEn = window.i18n && window.i18n.currentLang === "en";
   container.innerHTML = filtered
-    .map((proj) => {
+    .map((rawProj) => {
+      const proj = window.getLocalizedProject ? window.getLocalizedProject(rawProj) : rawProj;
       const isPrivate = proj.repoStatus === "private";
-      const envText = proj.environment || "Proyecto";
+      const envText = proj.environment || (isEn ? "Project" : "Proyecto");
       const flagshipTag = proj.caseStudy
-        ? `<span class="flagship-chip">CASO DE ESTUDIO</span>`
+        ? `<span class="flagship-chip">${isEn ? "CASE STUDY" : "CASO DE ESTUDIO"}</span>`
         : "";
       const repoMeta = isPrivate
-        ? `<span class="project-env-badge">${lockIcon} ${envText} · Privado</span>`
-        : `<span class="project-env-badge">${ghIcon} ${envText} · Público</span>`;
+        ? `<span class="project-env-badge">${lockIcon} ${envText} · ${isEn ? "Private" : "Privado"}</span>`
+        : `<span class="project-env-badge">${ghIcon} ${envText} · ${isEn ? "Public" : "Público"}</span>`;
 
       return `
         <button type="button" class="hud-card project-card project-card-btn" onclick="openProjectModal('${proj.id}')" data-id="${proj.id}">
@@ -269,7 +278,7 @@ function renderProjects(filterCategory = "all", searchTerm = "") {
             </div>
             <div class="project-footer">
               ${repoMeta}
-              <span class="inspect-link">${flagshipTag || "Ver detalle ↗"}</span>
+              <span class="inspect-link">${flagshipTag || (isEn ? "View details ↗" : "Ver detalle ↗")}</span>
             </div>
           </div>
         </button>
@@ -314,12 +323,14 @@ function renderArsenal() {
 
   const projectNameById = {};
   if (typeof PROJECTS_DATA !== "undefined") {
-    PROJECTS_DATA.forEach((p) => {
+    PROJECTS_DATA.forEach((rawP) => {
+      const p = window.getLocalizedProject ? window.getLocalizedProject(rawP) : rawP;
       projectNameById[p.id] = p.title;
     });
   }
 
-  grid.innerHTML = Object.values(ARSENAL_DATA)
+  const arsenalSource = window.getLocalizedArsenal ? window.getLocalizedArsenal() : ARSENAL_DATA;
+  grid.innerHTML = Object.values(arsenalSource)
     .map((section) => {
       const iconSvg = window.getHudIcon ? window.getHudIcon(section.icon || "code", 16) : "";
       return `
@@ -443,8 +454,9 @@ function initModalInspector() {
   });
 
   window.openProjectModal = function (projectId) {
-    const proj = PROJECTS_DATA.find((p) => p.id === projectId);
-    if (!proj) return;
+    const rawProj = PROJECTS_DATA.find((p) => p.id === projectId);
+    if (!rawProj) return;
+    const proj = window.getLocalizedProject ? window.getLocalizedProject(rawProj) : rawProj;
 
     document.getElementById("modalProjectCategory").textContent = `${proj.categoryLabel} // ${proj.environment || proj.status}`;
     document.getElementById("modalProjectTitle").textContent = proj.title;
