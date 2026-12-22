@@ -594,7 +594,7 @@ const PROJECTS_EN = {
         "Modular React + TypeScript SPA with automated receipt generation and payment balance tracking.",
         "Audit-friendly reporting flow for expenses, quotas, and payment proofs."
       ],
-      impact: "Centralized financial control and reduced reconciliation errors across residential billing cycles.",
+      impact: ["Centralized financial control and reduced reconciliation errors across residential billing cycles."],
       archNodes: [
         { label: "React + TS", sub: "SPA Frontend" },
         { label: "Supabase Auth", sub: "RLS Policies" },
@@ -617,7 +617,7 @@ const PROJECTS_EN = {
         "Strict input validation and schema normalization prior to ERP synchronization.",
         "Reproducible containerized deployment for predictable client-side operation."
       ],
-      impact: "Eliminated manual re-entry steps and standardized time-tracking exports for corporate review.",
+      impact: ["Eliminated manual re-entry steps and standardized time-tracking exports for corporate review."],
       archNodes: [
         { label: "React + TS", sub: "Time Portal" },
         { label: "FastAPI", sub: "REST & Validation" },
@@ -635,7 +635,7 @@ const PROJECTS_EN = {
         "Structured PostgreSQL/Supabase data model supporting +55,000 curriculum records.",
         "Cloud sync flow keeping leader and unit records consistent across devices."
       ],
-      impact: "Enabled fast access to +55,000 structured records with reliable cross-device progress tracking.",
+      impact: ["Enabled fast access to +55,000 structured records with reliable cross-device progress tracking."],
       archNodes: [
         { label: "React Native", sub: "Expo Mobile" },
         { label: "Supabase", sub: "Cloud Sync" },
@@ -665,7 +665,7 @@ const PROJECTS_EN = {
         "Firebase Cloud Firestore real-time listeners broadcasting finish times instantaneously.",
         "Bulk import pipeline validating runner IDs and categories before race start."
       ],
-      impact: "Delivered live race timing and instant results visibility across event checkpoints.",
+      impact: ["Delivered live race timing and instant results visibility across event checkpoints."],
       archNodes: [
         { label: "Flutter App", sub: "Field Timing" },
         { label: "Firestore", sub: "Realtime Sync" },
